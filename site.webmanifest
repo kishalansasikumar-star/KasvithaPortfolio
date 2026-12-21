@@ -1,0 +1,32 @@
+{
+  "name": "Somasekaram Kasvitha - Artist Portfolio",
+  "short_name": "S. Kasvitha",
+  "description": "Portfolio of Somasekaram Kasvitha, Sri Lankan artist and painter.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "img/logo-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "img/logo-sm.webp",
+      "sizes": "80x80",
+      "type": "image/webp"
+    },
+    {
+      "src": "img/logo-md.webp",
+      "sizes": "208x208",
+      "type": "image/webp"
+    },
+    {
+      "src": "img/logo-lg.webp",
+      "sizes": "800x800",
+      "type": "image/webp"
+    }
+  ]
+}
