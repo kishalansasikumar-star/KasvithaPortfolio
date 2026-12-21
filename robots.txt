@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /kasvithaadmin
 
 Sitemap: https://kasvitha-artist.netlify.app/sitemap.xml

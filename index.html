@@ -81,6 +81,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:85px}
 body{
   margin:0;background:var(--bg);color:var(--gray);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -706,16 +707,28 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;filter:none}
 }
+
+/* Painting photo viewer */
+.lb figure{max-height:88vh;overflow-y:auto;overflow-x:hidden;width:min(1000px,86vw)}
+.lb .lb-main-image{max-height:60vh;max-width:100%;width:auto;object-fit:contain}
+.lb-photos{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:12px 4px;margin-top:8px;justify-content:safe center}
+.lb .lb-photos button{position:static;flex:0 0 68px;width:68px;height:56px;border-radius:7px;padding:3px;background:#111827}
+.lb .lb-photos button[aria-pressed="true"]{border:2px solid var(--gold)}
+.lb .lb-photos img{width:100%;height:46px;max-height:46px;object-fit:contain;border:0;border-radius:3px}
+.lb-work-nav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.lb .lb-work-nav button{position:static;width:auto;height:auto;padding:8px 14px;border-radius:8px;font-size:.75rem}
+@media(max-width:480px){.lb figure{width:80vw}.lb .lb-main-image{max-height:53vh}.lb figcaption{font-size:1rem}}
+
 </style>
 </head>
 <body class="is-loading">
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-cms-text="field0">Skip to content</a>
 
 <div id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
   <div class="mono">
     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg>
-    <img src="img/logo-md.webp" alt="SK" width="104" height="104" />
+    <img src="img/logo-md.webp" alt="SK" width="104" height="104"  data-cms-alt="field2" data-cms-src="field1"/>
   </div>
   <p class="load-word">Somasekaram Kasvitha</p>
 </div>
@@ -727,20 +740,20 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <header class="nav" id="nav">
   <div class="shell nav-in">
     <a class="brand" href="#home" aria-label="Somasekaram Kasvitha - home">
-      <span class="brand-mark" aria-hidden="true"><img src="img/logo-sm.webp" alt="SK" width="40" height="40" /></span>
-      <span class="brand-txt"><strong>Somasekaram Kasvitha</strong><small>Artist</small></span>
+      <span class="brand-mark" aria-hidden="true"><img src="img/logo-sm.webp" alt="SK" width="40" height="40"  data-cms-alt="field4" data-cms-src="field3"/></span>
+      <span class="brand-txt"><strong data-cms-text="field5">Somasekaram Kasvitha</strong><small data-cms-text="field6">Artist</small></span>
     </a>
     <nav aria-label="Primary">
       <ul class="menu" id="menu">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#exhibitions">Exhibitions</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-cms-text="field7">Home</a></li>
+        <li><a href="#about" data-cms-text="field8">About</a></li>
+        <li><a href="#education" data-cms-text="field9">Education</a></li>
+        <li><a href="#awards" data-cms-text="field10">Awards</a></li>
+        <li><a href="#gallery" data-cms-text="field11">Gallery</a></li>
+        <li><a href="#exhibitions" data-cms-text="field12">Exhibitions</a></li>
+        <li><a href="#research" data-cms-text="field13">Research</a></li>
+        <li><a href="#experience" data-cms-text="field14">Experience</a></li>
+        <li><a href="#contact" data-cms-text="field15">Contact</a></li>
       </ul>
     </nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
@@ -769,28 +782,28 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 
   <div class="shell hero-in">
     <div>
-      <p class="eyebrow reveal">Painter · Sri Lanka → India → Nepal</p>
-      <h1 class="reveal">Somasekaram<br /><span class="shine">Kasvitha</span></h1>
-      <p class="role reveal">Artist · <span class="typed" id="typed" aria-live="polite"></span></p>
-      <p class="intro reveal">
+      <p class="eyebrow reveal" data-cms-text="field16">Painter · Sri Lanka → India → Nepal</p>
+      <h1 class="reveal"><span data-cms-text="field17">Somasekaram</span><br /><span class="shine" data-cms-text="field18">Kasvitha</span></h1>
+      <p class="role reveal"><span data-cms-text="role-prefix">Artist ·</span> <span class="typed" id="typed" aria-live="polite"></span></p>
+      <p class="intro reveal" data-cms-text="field19">
         An award-winning painter from Ampara, Sri Lanka, holding a First Class Master of Fine Arts
         in Painting from Kurukshetra University, India. My practice moves between traditional South Asian
         idioms and contemporary painting, and has been shown in exhibitions and workshops across
         Sri Lanka, India and Nepal.
       </p>
       <div class="hero-cta reveal">
-        <a class="btn btn-gold" href="#gallery"><span>View Gallery</span></a>
-        <a class="btn" href="Somasekaram-Kasvitha-CV.pdf" download><span>Download CV</span></a>
-        <a class="btn" href="#contact"><span>Contact Me</span></a>
+        <a class="btn btn-gold" href="#gallery"><span data-cms-text="field20">View Gallery</span></a>
+        <a class="btn" href="Somasekaram-Kasvitha-CV.pdf" download data-cms-href="field21"><span data-cms-text="field22">Download CV</span></a>
+        <a class="btn" href="#contact"><span data-cms-text="field23">Contact Me</span></a>
       </div>
     </div>
 
     <div class="portrait-wrap reveal" id="tiltWrap">
       <div class="portrait" id="tilt">
-        <img src="img/logo-lg.webp" alt="Somasekaram Kasvitha - Logo" width="800" height="800" />
+        <img src="img/logo-lg.webp" alt="Somasekaram Kasvitha - Logo" width="800" height="800"  data-cms-alt="field25" data-cms-src="field24"/>
       </div>
       <div class="frame-tag">
-        <b>MFA</b><small>Painting, 2024</small>
+        <b data-cms-text="field26">MFA</b><small data-cms-text="field27">Painting, 2024</small>
       </div>
     </div>
   </div>
@@ -800,7 +813,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 
 <!-- ============ STATS ============ -->
 <section class="section stats" aria-label="Career highlights" style="padding-block:0">
-  <div class="shell stat-grid" id="stats">
+  <div class="shell stat-grid" id="stats" data-cms-collection="stats">
     <div class="stat reveal"><b data-count="7">0</b><small>Awards &amp; Honors</small></div>
     <div class="stat reveal"><b data-count="13">0</b><small>Exhibitions &amp; Workshops</small></div>
     <div class="stat reveal"><b data-count="2">0</b><small>Research Books</small></div>
@@ -813,34 +826,34 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="about">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">About</p>
-      <h2 class="sec-title">A practice shaped by two traditions</h2>
+      <p class="eyebrow" data-cms-text="field33">About</p>
+      <h2 class="sec-title" data-cms-text="field34">A practice shaped by two traditions</h2>
       <div class="rule"></div>
     </div>
 
     <div class="about-grid">
       <article class="glass about-main reveal">
-        <h3>Career Objective</h3>
-        <p>To utilise my skills and abilities in a relevant profession at the highest standard, and to achieve
+        <h3 data-cms-text="field35">Career Objective</h3>
+        <p data-cms-text="field36">To utilise my skills and abilities in a relevant profession at the highest standard, and to achieve
         professional satisfaction by meeting higher responsibilities and involving myself in competent work
         areas within a challenging environment - contributing positively to the organisations I work with.</p>
 
-        <h3>Professional Summary</h3>
-        <p>I completed a Bachelor of Fine Arts in Visual &amp; Technological Arts at the Swami Vipulanandha
+        <h3 data-cms-text="field37">Professional Summary</h3>
+        <p data-cms-text="field38">I completed a Bachelor of Fine Arts in Visual &amp; Technological Arts at the Swami Vipulanandha
         Institute of Aesthetic Studies, Eastern University, Sri Lanka, graduating with First Class honours,
         before earning a First Class Master of Fine Arts in Painting from Kurukshetra University, Haryana,
         India, under a Maulana Azad Scholarship from the Government of India. Alongside studio practice I have
         taught as a Temporary Instructor, led workshops for children and youth, and completed two research
         books on Sri Lankan traditional painting and pottery.</p>
 
-        <h3>Personal Introduction</h3>
-        <p>Born in 1994 and raised in Central Camp, Ampara, I work primarily in painting and drawing, with
+        <h3 data-cms-text="field39">Personal Introduction</h3>
+        <p data-cms-text="field40">Born in 1994 and raised in Central Camp, Ampara, I work primarily in painting and drawing, with
         formal training in graphic design. My exhibitions have taken me from Batticaloa to Chandigarh,
         Kurukshetra, Uttar Pradesh, Himachal Pradesh, Kolkata and Kathmandu - each place adding something to
         how I look at colour, surface and figure.</p>
       </article>
 
-      <div class="facts">
+      <div class="facts" data-cms-collection="facts">
         <div class="glass fact reveal"><small>Languages</small><p>Tamil - mother tongue<br />English - fluent</p></div>
         <div class="glass fact reveal"><small>Based in</small><p>Ampara, Sri Lanka</p></div>
         <div class="glass fact reveal"><small>Date of Birth</small><p>02 September 1994</p></div>
@@ -855,13 +868,13 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="education">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Education</p>
-      <h2 class="sec-title">Academic journey</h2>
-      <p class="sec-lede">From Ranamadu Hindu Maha Vidyalayam in Ampara to a First Class MFA in Painting in Haryana, India.</p>
+      <p class="eyebrow" data-cms-text="field51">Education</p>
+      <h2 class="sec-title" data-cms-text="field52">Academic journey</h2>
+      <p class="sec-lede" data-cms-text="field53">From Ranamadu Hindu Maha Vidyalayam in Ampara to a First Class MFA in Painting in Haryana, India.</p>
       <div class="rule"></div>
     </div>
 
-    <div class="tl">
+    <div class="tl" data-cms-collection="education">
       <div class="tl-item reveal">
         <div class="glass tl-card">
           <span class="tl-year">2022 - 2024</span>
@@ -905,8 +918,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="skills">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Skills</p>
-      <h2 class="sec-title">What I bring to the studio</h2>
+      <p class="eyebrow" data-cms-text="field69">Skills</p>
+      <h2 class="sec-title" data-cms-text="field70">What I bring to the studio</h2>
       <div class="rule"></div>
     </div>
     <div class="skill-grid" id="skillGrid"></div>
@@ -917,9 +930,9 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="awards">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Awards &amp; Honors</p>
-      <h2 class="sec-title">Recognition</h2>
-      <p class="sec-lede">Seven awards, honours and scholarships received between 2022 and 2024 in Sri Lanka and India.</p>
+      <p class="eyebrow" data-cms-text="field71">Awards &amp; Honors</p>
+      <h2 class="sec-title" data-cms-text="field72">Recognition</h2>
+      <p class="sec-lede" data-cms-text="field73">Seven awards, honours and scholarships received between 2022 and 2024 in Sri Lanka and India.</p>
       <div class="rule"></div>
     </div>
     <div class="award-grid" id="awardGrid"></div>
@@ -930,8 +943,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="exhibitions">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Exhibitions &amp; Workshops</p>
-      <h2 class="sec-title">Where the work has travelled</h2>
+      <p class="eyebrow" data-cms-text="field74">Exhibitions &amp; Workshops</p>
+      <h2 class="sec-title" data-cms-text="field75">Where the work has travelled</h2>
       <div class="rule"></div>
     </div>
 
@@ -943,7 +956,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
     </div>
 
     <div class="tl tl-two" id="exList"></div>
-    <p class="empty" id="exEmpty" hidden>No exhibitions in this region.</p>
+    <p class="empty" id="exEmpty" hidden data-cms-text="field76">No exhibitions in this region.</p>
   </div>
 </section>
 
@@ -951,8 +964,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="gallery">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Gallery</p>
-      <h2 class="sec-title">Selected artworks</h2>
+      <p class="eyebrow" data-cms-text="field77">Gallery</p>
+      <h2 class="sec-title" data-cms-text="field78">Selected artworks</h2>
       <div class="rule"></div>
     </div>
 
@@ -969,16 +982,16 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
       </div>
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="skip" for="gsearch">Search artworks</label>
+        <label class="skip" for="gsearch" data-cms-text="field79">Search artworks</label>
         <input id="gsearch" type="search" placeholder="Search artworks…" autocomplete="off" />
       </div>
     </div>
 
     <div class="masonry" id="masonry"></div>
     <div id="galleryPagination" style="display:none;justify-content:center;margin-top:40px">
-      <button id="btnShowMore" class="btn btn-gold" type="button"><span>Show More</span></button>
+      <button id="btnShowMore" class="btn btn-gold" type="button"><span data-cms-text="field80">Show More</span></button>
     </div>
-    <p class="empty" id="galEmpty" hidden>No artworks match your search.</p>
+    <p class="empty" id="galEmpty" hidden data-cms-text="field81">No artworks match your search.</p>
   </div>
 </section>
 
@@ -986,11 +999,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="research">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Research</p>
-      <h2 class="sec-title">Written work</h2>
+      <p class="eyebrow" data-cms-text="field82">Research</p>
+      <h2 class="sec-title" data-cms-text="field83">Written work</h2>
       <div class="rule"></div>
     </div>
-    <div class="res-grid">
+    <div class="res-grid" data-cms-collection="research">
       <article class="glass res reveal">
         <span class="yr">2022 - 2024</span>
         <h3>A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka</h3>
@@ -1015,11 +1028,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="experience">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Experience</p>
-      <h2 class="sec-title">Teaching &amp; community</h2>
+      <p class="eyebrow" data-cms-text="field96">Experience</p>
+      <h2 class="sec-title" data-cms-text="field97">Teaching &amp; community</h2>
       <div class="rule"></div>
     </div>
-    <div class="tl">
+    <div class="tl" data-cms-collection="experience">
       <div class="tl-item reveal"><div class="glass tl-card">
         <span class="tl-year">2021 - 2022</span>
         <h3>Temporary Instructor · 1 year 3 months</h3>
@@ -1054,9 +1067,9 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
 <section class="section" id="contact">
   <div class="shell">
     <div class="sec-head reveal">
-      <p class="eyebrow">Contact</p>
-      <h2 class="sec-title">Let's work together</h2>
-      <p class="sec-lede">Commissions, exhibitions, teaching invitations and collaborations are all welcome.</p>
+      <p class="eyebrow" data-cms-text="field113">Contact</p>
+      <h2 class="sec-title" data-cms-text="field114">Let's work together</h2>
+      <p class="sec-lede" data-cms-text="field115">Commissions, exhibitions, teaching invitations and collaborations are all welcome.</p>
       <div class="rule"></div>
     </div>
 
@@ -1066,43 +1079,43 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
           <div class="cinfo-row">
             <span class="cinfo-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
             <div class="cinfo-detail">
-              <label>Phone</label>
-              <a href="tel:+94752424419">+94 75 242 4419</a>
-              <a href="tel:+94776329437">+94 77 632 9437</a>
+              <label data-cms-text="field116">Phone</label>
+              <a href="tel:+94752424419" data-cms-href="field118" data-cms-text="field117">+94 75 242 4419</a>
+              <a href="tel:+94776329437" data-cms-href="field120" data-cms-text="field119">+94 77 632 9437</a>
             </div>
           </div>
           <div class="cinfo-row">
             <span class="cinfo-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
             <div class="cinfo-detail">
-              <label>Email</label>
-              <a href="mailto:kasvitha1994@gmail.com">kasvitha1994@gmail.com</a>
+              <label data-cms-text="field121">Email</label>
+              <a href="mailto:kasvitha1994@gmail.com" data-cms-href="field123" data-cms-text="field122">kasvitha1994@gmail.com</a>
             </div>
           </div>
           <div class="cinfo-row">
             <span class="cinfo-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <div class="cinfo-detail">
-              <label>Address</label>
-              <p>No 11/117, Central Camp, Division 04,<br />Ampara (32300), Sri Lanka</p>
+              <label data-cms-text="field124">Address</label>
+              <p data-cms-text="field125">No 11/117, Central Camp, Division 04,<br />Ampara (32300), Sri Lanka</p>
             </div>
           </div>
           <div class="cinfo-row">
             <span class="cinfo-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
             <div class="cinfo-detail">
-              <label>WhatsApp</label>
-              <a href="https://wa.me/94752424419" target="_blank" rel="noopener">Message on WhatsApp</a>
+              <label data-cms-text="field126">WhatsApp</label>
+              <a href="https://wa.me/94752424419" target="_blank" rel="noopener" data-cms-href="field128" data-cms-text="field127">Message on WhatsApp</a>
             </div>
           </div>
         </div>
         <div class="cinfo-socials-wrap">
-          <label>Social Connect</label>
+          <label data-cms-text="field129">Social Connect</label>
           <div class="cinfo-socials">
-            <a href="mailto:kasvitha1994@gmail.com" aria-label="Email Kasvitha">
+            <a href="mailto:kasvitha1994@gmail.com" aria-label="Email Kasvitha" data-cms-href="field130">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
             </a>
-            <a href="https://wa.me/94752424419" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <a href="https://wa.me/94752424419" target="_blank" rel="noopener" aria-label="WhatsApp" data-cms-href="field131">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
             </a>
-            <a href="tel:+94752424419" aria-label="Call Kasvitha">
+            <a href="tel:+94752424419" aria-label="Call Kasvitha" data-cms-href="field132">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
             </a>
           </div>
@@ -1113,30 +1126,30 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
         <form class="cform-premium" id="cform" novalidate>
           <div class="floating-field">
             <input id="fname" name="name" type="text" placeholder=" " required aria-describedby="e-name" />
-            <label for="fname">Your name</label>
+            <label for="fname" data-cms-text="field133">Your name</label>
             <div class="focus-line"></div>
             <p class="err" id="e-name" role="alert"></p>
           </div>
           <div class="floating-field">
             <input id="femail" name="email" type="email" placeholder=" " required aria-describedby="e-email" />
-            <label for="femail">Email address</label>
+            <label for="femail" data-cms-text="field134">Email address</label>
             <div class="focus-line"></div>
             <p class="err" id="e-email" role="alert"></p>
           </div>
           <div class="floating-field">
             <input id="fsubject" name="subject" type="text" placeholder=" " required aria-describedby="e-subject" />
-            <label for="fsubject">Subject</label>
+            <label for="fsubject" data-cms-text="field135">Subject</label>
             <div class="focus-line"></div>
             <p class="err" id="e-subject" role="alert"></p>
           </div>
           <div class="floating-field">
             <textarea id="fmsg" name="message" placeholder=" " required aria-describedby="e-msg"></textarea>
-            <label for="fmsg">Message</label>
+            <label for="fmsg" data-cms-text="field136">Message</label>
             <div class="focus-line"></div>
             <p class="err" id="e-msg" role="alert"></p>
           </div>
           <button class="submit-btn" type="submit">
-            <span>Send Message</span>
+            <span data-cms-text="field137">Send Message</span>
             <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <p class="form-status" id="fstatus" role="status"></p>
@@ -1153,38 +1166,38 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
     <div class="f-grid">
       <div>
         <a class="brand" href="#home" style="margin-bottom:16px">
-          <span class="brand-mark" aria-hidden="true"><img src="img/logo-sm.webp" alt="SK" width="40" height="40" /></span>
-          <span class="brand-txt"><strong>Somasekaram Kasvitha</strong><small>Artist</small></span>
+          <span class="brand-mark" aria-hidden="true"><img src="img/logo-sm.webp" alt="SK" width="40" height="40"  data-cms-alt="field139" data-cms-src="field138"/></span>
+          <span class="brand-txt"><strong data-cms-text="field140">Somasekaram Kasvitha</strong><small data-cms-text="field141">Artist</small></span>
         </a>
-        <p style="color:var(--muted);font-size:.9rem;max-width:38ch">
+        <p style="color:var(--muted);font-size:.9rem;max-width:38ch" data-cms-text="field142">
           Painter and art educator based in Ampara, Sri Lanka. MFA in Painting, Kurukshetra University, India.
         </p>
       </div>
       <div>
-        <h4>Quick Links</h4>
+        <h4 data-cms-text="field143">Quick Links</h4>
         <ul class="f-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#exhibitions">Exhibitions</a></li>
+          <li><a href="#about" data-cms-text="field144">About</a></li>
+          <li><a href="#education" data-cms-text="field145">Education</a></li>
+          <li><a href="#awards" data-cms-text="field146">Awards</a></li>
+          <li><a href="#gallery" data-cms-text="field147">Gallery</a></li>
+          <li><a href="#exhibitions" data-cms-text="field148">Exhibitions</a></li>
         </ul>
       </div>
       <div>
-        <h4>More</h4>
+        <h4 data-cms-text="field149">More</h4>
         <ul class="f-links">
-          <li><a href="#research">Research</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="Somasekaram-Kasvitha-CV.pdf" download>Download CV</a></li>
+          <li><a href="#research" data-cms-text="field150">Research</a></li>
+          <li><a href="#experience" data-cms-text="field151">Experience</a></li>
+          <li><a href="#contact" data-cms-text="field152">Contact</a></li>
+          <li><a href="Somasekaram-Kasvitha-CV.pdf" download data-cms-href="field154" data-cms-text="field153">Download CV</a></li>
           <li><a href="#privacy" id="privacyLink">Privacy</a></li>
         </ul>
       </div>
     </div>
     <div class="f-bot">
-      <p>© <span id="yr"></span> Somasekaram Kasvitha. All Rights Reserved.</p>
-      <p>All artwork and creative content featured on this website are the exclusive intellectual property of Somasekaram Kasvitha.</p>
-      <p>Designed & Developed by <a href="https://kishalan.netlify.app/" target="_blank" rel="noopener noreferrer">Kishalan Sasikumar</a>.</p>
+      <p>© <span id="yr"></span> <span data-cms-text="copyright">Somasekaram Kasvitha. All Rights Reserved.</span></p>
+      <p data-cms-text="field155">All artwork and creative content featured on this website are the exclusive intellectual property of Somasekaram Kasvitha.</p>
+      <p><span data-cms-text="credit-prefix">Designed &amp; Developed by</span> <a href="https://kishalan.netlify.app/" target="_blank" rel="noopener noreferrer" data-cms-href="field157" data-cms-text="field156">Kishalan Sasikumar</a>.</p>
     </div>
   </div>
 </footer>
@@ -1200,8 +1213,15 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   <figure id="lbFig"></figure>
 </div>
 
+<dialog id="privacy-dialog" aria-labelledby="privacy-title" style="max-width:600px;width:90vw;background:#111827;color:#e5e7eb;border:1px solid #D4AF37;border-radius:18px;padding:30px">
+  <h2 id="privacy-title" style="margin-bottom:20px">Privacy</h2>
+  <p id="privacy-copy" style="white-space:pre-line"></p>
+  <form method="dialog" style="margin-top:24px"><button class="btn" autofocus>Close</button></form>
+</dialog>
+<script src="/assets/config.js"></script>
+<script src="/assets/cms-public.js"></script>
 <script>
-(function(){
+(async function(){
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $  = function(s,c){return (c||document).querySelector(s);};
@@ -1209,6 +1229,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   var esc = function(s){return String(s).replace(/[&<>"']/g,function(m){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});};
 
+  var cms = await window.KasvithaCMS.load();
+  $("#privacyLink").addEventListener("click", function(event){ event.preventDefault(); $("#privacy-dialog").showModal(); });
   /* ---------- Data ---------- */
   var SKILLS = [
     ["Painting & Drawing","Oil, watercolour and mixed media across figure, landscape and traditional subjects."],
@@ -1248,84 +1270,14 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   ];
 
   /* Gallery slots - replace src:null with a real image path under img/ */
-    var ART = [
-    {t:"Kasvitha Portfolio Motif",c:"sketch",cat:"Sketch",y:"2022",h:641,src:"img/gallery/1_kasvitha_portfolio_motif.webp",m:"Ink drawing",s:"Cover Page Motif"},
-    {t:"Local Heritage Landmark - Chariot I",c:"traditional",cat:"Traditional",y:"2022",h:754,src:"img/gallery/2_local_heritage_landmark__chariot_i.webp",m:"Jute and Colour Threads",s:"27''x47''"},
-    {t:"Local Heritage Landmark - Chariot II",c:"traditional",cat:"Traditional",y:"2023",h:237,src:"img/gallery/3_local_heritage_landmark__chariot_ii.webp",m:"Jute and Colour Threads",s:"25''x40''"},
-    {t:"Territorial Exposure I",c:"modern",cat:"Modern",y:"2023",h:309,src:"img/gallery/4_territorial_exposure_i.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"Territorial Exposure II",c:"modern",cat:"Modern",y:"2023",h:535,src:"img/gallery/5_territorial_exposure_ii.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"Territorial Exposure III",c:"modern",cat:"Modern",y:"2023",h:313,src:"img/gallery/6_territorial_exposure_iii.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"The Sinking Fish Woman",c:"traditional",cat:"Traditional",y:"2024",h:532,src:"img/gallery/7_the_sinking_fish_woman.webp",m:"Acrylic on Canvas",s:"30''x40''"},
-    {t:"Kali Mata",c:"traditional",cat:"Traditional",y:"2024",h:527,src:"img/gallery/8_kali_mata.webp",m:"Acrylic on Canvas",s:"30''x40''"},
-    {t:"Mother of Fish",c:"traditional",cat:"Traditional",y:"2024",h:537,src:"img/gallery/9_mother_of_fish.webp",m:"Acrylic on Canvas",s:"25''x35''"},
-    {t:"Territorial Exposure IV",c:"modern",cat:"Modern",y:"2022",h:531,src:"img/gallery/10_territorial_exposure_iv.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"Territorial Exposure V",c:"modern",cat:"Modern",y:"2023",h:405,src:"img/gallery/11_territorial_exposure_v.webp",m:"Mixed Media on Canvas",s:"30''x30''"},
-    {t:"Territorial Exposure VI",c:"modern",cat:"Modern",y:"2022",h:532,src:"img/gallery/12_territorial_exposure_vi.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"Territorial Exposure VII",c:"modern",cat:"Modern",y:"2022",h:532,src:"img/gallery/13_territorial_exposure_vii.webp",m:"Mixed Media on Canvas",s:"30''x40''"},
-    {t:"Unstable I",c:"modern",cat:"Modern",y:"2023",h:566,src:"img/gallery/14_unstable_i.webp",m:"Mixed Media, Collage work",s:"13.6''x20.5''"},
-    {t:"Unstable II",c:"modern",cat:"Modern",y:"2023",h:575,src:"img/gallery/15_unstable_ii.webp",m:"Mixed Media, Collage work",s:"13.6''x20.5''"},
-    {t:"Territorial Exposure IX",c:"modern",cat:"Modern",y:"2022",h:403,src:"img/gallery/16_territorial_exposure_ix.webp",m:"Mixed Media, Collage work",s:"30''x30''"},
-    {t:"Territorial Exposure VIII",c:"modern",cat:"Modern",y:"2022",h:398,src:"img/gallery/17_territorial_exposure_viii.webp",m:"Mixed Media, Collage work",s:"30''x30''"},
-    {t:"A Reflection on the Life of a Farmer - Sri Lanka",c:"sketch",cat:"Sketch",y:"2023",h:289,src:"img/gallery/18_a_reflection_on_the_life_of_a_farmer__sri_lanka.webp",m:"Pen on Canvas",s:"25''x35''"},
-    {t:"A Reflection on the Life of a Farmer - Kurukshetra",c:"sketch",cat:"Sketch",y:"2023",h:290,src:"img/gallery/19_a_reflection_on_the_life_of_a_farmer__kurukshetra.webp",m:"Pen on Canvas",s:"25''x35''"},
-    {t:"A Reflection on the Life of a Farmer I",c:"sketch",cat:"Sketch",y:"2022",h:583,src:"img/gallery/20_a_reflection_on_the_life_of_a_farmer_i.webp",m:"Pen on Paper",s:"17''x12''"},
-    {t:"A Reflection on the Life of a Farmer II",c:"sketch",cat:"Sketch",y:"2022",h:541,src:"img/gallery/21_a_reflection_on_the_life_of_a_farmer_ii.webp",m:"Pen on Paper",s:"17''x12''"},
-    {t:"A Reflection on the Life of a Farmer III",c:"sketch",cat:"Sketch",y:"2022",h:560,src:"img/gallery/22_a_reflection_on_the_life_of_a_farmer_iii.webp",m:"Pen on Paper",s:"17''x12''"},
-    {t:"A Reflection on the Life of a Farmer IV",c:"sketch",cat:"Sketch",y:"2022",h:569,src:"img/gallery/23_a_reflection_on_the_life_of_a_farmer_iv.webp",m:"Pen on Paper",s:"17''x12''"},
-    {t:"A Reflection on the Life of a Farmer V",c:"sketch",cat:"Sketch",y:"2022",h:293,src:"img/gallery/24_a_reflection_on_the_life_of_a_farmer_v.webp",m:"Pen on Paper",s:"17''x12''"},
-    {t:"Local Heritage Landmark (Collage I)",c:"modern",cat:"Modern",y:"2018",h:620,src:"img/gallery/25_local_heritage_landmark_collage_i.webp",m:"Mixed Media, Collage work",s:"100cm x 160cm"},
-    {t:"Local Heritage Landmark (Collage II)",c:"modern",cat:"Modern",y:"2018",h:878,src:"img/gallery/26_local_heritage_landmark_collage_ii.webp",m:"Mixed Media",s:"60cm x 160cm"},
-    {t:"Local Heritage Landmark (Collage III)",c:"modern",cat:"Modern",y:"2018",h:1384,src:"img/gallery/27_local_heritage_landmark_collage_iii.webp",m:"Mixed Media",s:"35cm x 157cm"},
-    {t:"Local Heritage Landmark (Collage IV)",c:"modern",cat:"Modern",y:"2019",h:597,src:"img/gallery/28_local_heritage_landmark_collage_iv.webp",m:"Mixed Media",s:"52cm x 86cm"},
-    {t:"Local Heritage Landmark (Collage V)",c:"modern",cat:"Modern",y:"2019",h:613,src:"img/gallery/29_local_heritage_landmark_collage_v.webp",m:"Mixed Media",s:"20cm x 35cm"},
-    {t:"Local Heritage Landmark (Collage VI)",c:"modern",cat:"Modern",y:"2019",h:1720,src:"img/gallery/30_local_heritage_landmark_collage_vi.webp",m:"Mixed Media",s:"23cm x 157cm"},
-    {t:"Local Heritage Landmark (Collage VII)",c:"modern",cat:"Modern",y:"2018",h:1015,src:"img/gallery/31_local_heritage_landmark_collage_vii.webp",m:"Mixed Media",s:"56cm x 162cm"},
-    {t:"Local Heritage Landmark (Collage VIII)",c:"modern",cat:"Modern",y:"2018",h:781,src:"img/gallery/32_local_heritage_landmark_collage_viii.webp",m:"Mixed Media",s:"80cm x 160cm"},
-    {t:"Local Heritage Landmark (Collage IX)",c:"modern",cat:"Modern",y:"2018",h:988,src:"img/gallery/33_local_heritage_landmark_collage_ix.webp",m:"Mixed Media",s:"60cm x 162cm"},
-    {t:"Local Heritage Landmark (Collage X)",c:"modern",cat:"Modern",y:"2019",h:497,src:"img/gallery/34_local_heritage_landmark_collage_x.webp",m:"Mixed Media",s:"18cm x 24cm"},
-    {t:"Local Heritage Landmark (Collage XI)",c:"modern",cat:"Modern",y:"2019",h:502,src:"img/gallery/35_local_heritage_landmark_collage_xi.webp",m:"Mixed Media",s:"18cm x 24cm"},
-    {t:"Territorial Exposure (Collage)",c:"modern",cat:"Modern",y:"2020",h:1068,src:"img/gallery/36_territorial_exposure_collage.webp",m:"Mixed Media",s:"10cm x 60cm"},
-    {t:"Territorial Exposure (Oil I)",c:"oil",cat:"Oil Painting",y:"2021",h:928,src:"img/gallery/37_territorial_exposure_oil_i.webp",m:"Oil on Canvas",s:"60cm x 210cm"},
-    {t:"Territorial Exposure (Oil II)",c:"oil",cat:"Oil Painting",y:"2021",h:609,src:"img/gallery/38_territorial_exposure_oil_ii.webp",m:"Oil on Canvas",s:"60cm x 90cm"},
-    {t:"Territorial Exposure (Oil III)",c:"oil",cat:"Oil Painting",y:"2021",h:607,src:"img/gallery/39_territorial_exposure_oil_iii.webp",m:"Oil on Canvas",s:"60cm x 90cm"},
-    {t:"Territorial Exposure (Oil IV)",c:"oil",cat:"Oil Painting",y:"2021",h:396,src:"img/gallery/40_territorial_exposure_oil_iv.webp",m:"Oil on Canvas",s:"90cm x 90cm"},
-    {t:"Territorial Exposure (Oil V)",c:"oil",cat:"Oil Painting",y:"2022",h:395,src:"img/gallery/41_territorial_exposure_oil_v.webp",m:"Oil on Canvas",s:"90cm x 90cm"},
-    {t:"Territorial Exposure (Oil VI)",c:"oil",cat:"Oil Painting",y:"2022",h:396,src:"img/gallery/42_territorial_exposure_oil_vi.webp",m:"Oil on Canvas",s:"90cm x 90cm"},
-    {t:"Territorial Exposure (Oil VII)",c:"oil",cat:"Oil Painting",y:"2022",h:501,src:"img/gallery/43_territorial_exposure_oil_vii.webp",m:"Oil on Canvas",s:"Medium-sized Oil"},
-    {t:"Territorial Exposure (Oil VIII)",c:"oil",cat:"Oil Painting",y:"2022",h:518,src:"img/gallery/44_territorial_exposure_oil_viii.webp",m:"Oil on Canvas",s:"Medium-sized Oil"},
-    {t:"Territorial Exposure (Oil IX)",c:"oil",cat:"Oil Painting",y:"2022",h:400,src:"img/gallery/45_territorial_exposure_oil_ix.webp",m:"Oil on Canvas",s:"Square Oil Study"},
-    {t:"Territorial Exposure (Oil X)",c:"oil",cat:"Oil Painting",y:"2022",h:400,src:"img/gallery/46_territorial_exposure_oil_x.webp",m:"Oil on Canvas",s:"Square Oil Study"},
-    {t:"COVID-19 Series: Barbed Village",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/47_covid_19_series_barbed_village.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Red House Isolation",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/48_covid_19_series_red_house_isolation.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Church behind Wire",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/49_covid_19_series_church_behind_wire.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Temple Lockdowns",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/50_covid_19_series_temple_lockdowns.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Mosque Restrictions",c:"modern",cat:"Modern",y:"2021",h:403,src:"img/gallery/51_covid_19_series_mosque_restrictions.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Ruined Pillars",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/52_covid_19_series_ruined_pillars.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Police Checkpoint",c:"modern",cat:"Modern",y:"2021",h:407,src:"img/gallery/53_covid_19_series_police_checkpoint.webp",m:"Mixed Media",s:"Circular"},
-    {t:"COVID-19 Series: Ambulance and Stethoscope",c:"modern",cat:"Modern",y:"2021",h:400,src:"img/gallery/54_covid_19_series_ambulance_and_stethoscope.webp",m:"Mixed Media",s:"Circular"},
-    {t:"Old Man Study",c:"portrait",cat:"Portrait",y:"2022",h:663,src:"img/gallery/55_old_man_study.webp",m:"Oil on Canvas",s:"18cm x 30cm"},
-    {t:"Home by the Pond",c:"landscape",cat:"Landscape",y:"2022",h:270,src:"img/gallery/56_home_by_the_pond.webp",m:"Oil on Canvas",s:"18cm x 24cm"},
-    {t:"Traditional Musician",c:"traditional",cat:"Traditional",y:"2021",h:569,src:"img/gallery/57_traditional_musician.webp",m:"Pen on Paper",s:"Medium Portrait"},
-    {t:"Portrait Study I",c:"portrait",cat:"Portrait",y:"2021",h:461,src:"img/gallery/58_portrait_study_i.webp",m:"Pen on Paper",s:"Sketch Portrait"},
-    {t:"Motherhood",c:"watercolour",cat:"Watercolour",y:"2021",h:412,src:"img/gallery/59_motherhood.webp",m:"Watercolor on Paper",s:"Watercolor Study"},
-    {t:"Monk Study",c:"sketch",cat:"Sketch",y:"2021",h:500,src:"img/gallery/60_monk_study.webp",m:"Pencil on Paper",s:"Sketch Study"},
-    {t:"Portrait Study II",c:"portrait",cat:"Portrait",y:"2021",h:545,src:"img/gallery/61_portrait_study_ii.webp",m:"Watercolor on Paper",s:"Watercolor Study"},
-    {t:"Portrait Study III",c:"portrait",cat:"Portrait",y:"2021",h:558,src:"img/gallery/62_portrait_study_iii.webp",m:"Watercolor on Paper",s:"Watercolor Study"},
-    {t:"Deity Study (Saraswati)",c:"traditional",cat:"Traditional",y:"2020",h:502,src:"img/gallery/63_deity_study_saraswati.webp",m:"Ink Pen on Paper",s:"Detailed Drawing"},
-    {t:"Folklore Scene",c:"traditional",cat:"Traditional",y:"2020",h:462,src:"img/gallery/64_folklore_scene.webp",m:"Ink Pen on Paper",s:"Detailed Drawing"},
-    {t:"Woodcut Impression I",c:"sketch",cat:"Sketch",y:"2017",h:452,src:"img/gallery/65_woodcut_impression_i.webp",m:"Woodcut Print",s:"Printmaking"},
-    {t:"Woodcut Impression II",c:"sketch",cat:"Sketch",y:"2017",h:313,src:"img/gallery/66_woodcut_impression_ii.webp",m:"Woodcut Print",s:"Printmaking"},
-    {t:"Portrait Study IV",c:"portrait",cat:"Portrait",y:"2020",h:408,src:"img/gallery/67_portrait_study_iv.webp",m:"Pen on Paper",s:"Sketch Study"},
-    {t:"Sculpture: Standing Boy (Front View)",c:"modern",cat:"Modern",y:"2021",h:638,src:"img/gallery/68_sculpture_standing_boy_front_view.webp",m:"Clay Sculpture",s:"Clay Sculpture"},
-    {t:"Sculpture: Standing Boy (Side View)",c:"modern",cat:"Modern",y:"2021",h:623,src:"img/gallery/69_sculpture_standing_boy_side_view.webp",m:"Clay Sculpture",s:"Clay Sculpture"},
-    {t:"Sculpture: Seated Man (Front View)",c:"modern",cat:"Modern",y:"2021",h:888,src:"img/gallery/70_sculpture_seated_man_front_view.webp",m:"Clay Sculpture",s:"Clay Sculpture"},
-    {t:"Sculpture: Seated Man (Side View)",c:"modern",cat:"Modern",y:"2021",h:816,src:"img/gallery/71_sculpture_seated_man_side_view.webp",m:"Clay Sculpture",s:"Clay Sculpture"},
-    {t:"Agricultural Life Study I",c:"sketch",cat:"Sketch",y:"2020",h:568,src:"img/gallery/72_agricultural_life_study_i.webp",m:"Pen on Paper",s:"Detailed Drawing"},
-    {t:"Agricultural Life Study II",c:"sketch",cat:"Sketch",y:"2020",h:573,src:"img/gallery/73_agricultural_life_study_ii.webp",m:"Pen on Paper",s:"Detailed Drawing"},
-    {t:"Agricultural Life Study III",c:"sketch",cat:"Sketch",y:"2020",h:549,src:"img/gallery/74_agricultural_life_study_iii.webp",m:"Pen on Paper",s:"Detailed Drawing"},
-    {t:"Agricultural Life Study IV",c:"sketch",cat:"Sketch",y:"2020",h:576,src:"img/gallery/75_agricultural_life_study_iv.webp",m:"Pen on Paper",s:"Detailed Drawing"}
-  ];
+    var ART = [];
 
+  if(cms){
+    SKILLS = cms.collections.skills.map(function(s){ return [s.title,s.description]; });
+    AWARDS = cms.collections.awards;
+    EX = cms.collections.exhibitions;
+    ART = cms.collections.artworks;
+  }
   /* ---------- Loader ---------- */
   function finishLoad(){
     var l = $("#loader"); if(!l) return;
@@ -1333,8 +1285,10 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
     document.body.classList.remove("is-loading");
     setTimeout(function(){ if(l.parentNode) l.parentNode.removeChild(l); }, 800);
   }
-  window.addEventListener("load", function(){ setTimeout(finishLoad, reduce?0:650); });
+  if(document.readyState === "complete") setTimeout(finishLoad, reduce?0:650);
+  else window.addEventListener("load", function(){ setTimeout(finishLoad, reduce?0:650); });
   setTimeout(finishLoad, 4000);
+  window.KasvithaCMS.finishLoading = finishLoad;
 
   /* ---------- Year ---------- */
   $("#yr").textContent = new Date().getFullYear();
@@ -1373,10 +1327,17 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
         it.hidden = !ok; if(ok) shown++;
       });
       $("#exEmpty").hidden = shown>0;
+      cacheOffsets();
     });
   });
 
   /* ---------- Render gallery ---------- */
+  if(cms){
+    var galleryFilters = document.querySelector('#gallery .filters');
+    galleryFilters.innerHTML = '<button class="chip" data-gfilter="all" aria-pressed="true">All</button>' + window.KasvithaCMS.getCategories(cms).map(function(category){
+      return '<button class="chip" data-gfilter="'+esc(category.id)+'" aria-pressed="false">'+esc(category.label)+'</button>';
+    }).join('');
+  }
   var mason = $("#masonry");
   function artHTML(a,i){
     var inner = a.src
@@ -1422,7 +1383,9 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
       pag.style.display = "none";
     }
 
+    $("#galEmpty").textContent = ART.length ? "No artworks match your search." : "New artworks will be added soon.";
     $("#galEmpty").hidden = shown > 0;
+    if(typeof cacheOffsets === "function" && sections) cacheOffsets();
   }
 
   $("#btnShowMore").addEventListener("click", function(){
@@ -1454,23 +1417,65 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   applyGallery();
 
   /* ---------- Lightbox ---------- */
-  var lb = $("#lb"), lbFig = $("#lbFig"), lbIndex = 0, lastFocus = null;
+  var lb = $("#lb"), lbFig = $("#lbFig"), lbIndex = 0, photoIndex = 0, lastFocus = null;
   function visibleArts(){ return $$(".art", mason).filter(function(el){ return el.style.display!=="none"; }); }
   function paint(){
     var els = visibleArts(); if(!els.length) return;
     if(lbIndex<0) lbIndex = els.length-1;
     if(lbIndex>=els.length) lbIndex = 0;
     var a = ART[Number(els[lbIndex].getAttribute("data-i"))];
+    var photos = window.KasvithaCMS.getArtworkImages(a);
+    if(photoIndex >= photos.length) photoIndex = 0;
+    if(photoIndex < 0) photoIndex = photos.length-1;
+    var photo = photos[photoIndex] || a;
+    $("#lbPrev").setAttribute('aria-label',photos.length>1?'Previous photo':'Previous artwork');
+    $("#lbNext").setAttribute('aria-label',photos.length>1?'Next photo':'Next artwork');
     var details = [a.cat, a.y];
     if (a.m) details.push(a.m);
     if (a.s) details.push(a.s);
-    lbFig.innerHTML = (a.src
-      ? '<img src="'+esc(a.src)+'" alt="'+esc(a.t)+'" />'
+    if(photos.length > 1) details.push('Photo '+(photoIndex+1)+' of '+photos.length);
+    var fullSource = photo.originalSrc || photo.src;
+    lbFig.innerHTML = (fullSource
+      ? '<img class="lb-main-image" src="'+esc(fullSource)+'" alt="'+esc(a.t)+(photos.length>1?' — photo '+(photoIndex+1):'')+'" decoding="async" />'
       : '<div>'+esc(a.cat)+' - image coming soon</div>')+
       '<figcaption>'+esc(a.t)+'<small>'+esc(details.join(" · "))+'</small></figcaption>';
+    if(photo.originalSrc){
+      var originalLink = document.createElement("a"); originalLink.href = photo.originalSrc; originalLink.target = "_blank"; originalLink.rel = "noopener";
+      originalLink.textContent = "Open original image ↗"; originalLink.style.cssText = "display:inline-block;margin-top:12px;color:var(--gold);font-size:.8rem";
+      lbFig.appendChild(originalLink);
+      var fullImage = lbFig.querySelector("img");
+      if(fullImage) fullImage.addEventListener("error", function(){
+        if(photo.src && photo.src !== fullSource){ fullImage.src = photo.src; originalLink.textContent = "Original unavailable — showing preview. Retry original ↗"; }
+      }, {once:true});
+    }
+    if(photos.length > 1){
+      var strip = document.createElement('nav'); strip.className = 'lb-photos'; strip.setAttribute('aria-label','Photos of '+a.t);
+      photos.forEach(function(item,index){
+        var thumb = document.createElement('button'); thumb.type='button'; thumb.setAttribute('aria-label','View photo '+(index+1)); thumb.setAttribute('aria-pressed',String(index===photoIndex));
+        var thumbnail=document.createElement('img'); thumbnail.src=item.src; thumbnail.alt='Photo '+(index+1); thumbnail.loading='lazy'; thumb.appendChild(thumbnail);
+        thumb.addEventListener('click',function(){ photoIndex=index; paint(); var current=lbFig.querySelector('.lb-photos button[aria-pressed="true"]'); if(current) current.focus(); }); strip.appendChild(thumb);
+      });
+      lbFig.appendChild(strip);
+    }
+    if(els.length>1){
+      var workNav=document.createElement('nav'); workNav.className='lb-work-nav'; workNav.setAttribute('aria-label','Browse artworks');
+      [-1,1].forEach(function(direction){
+        var control=document.createElement('button'); control.type='button'; control.textContent=direction<0?'← Previous painting':'Next painting →';
+        control.addEventListener('click',function(){ lbIndex+=direction; photoIndex=0; paint(); $("#lbX").focus(); }); workNav.appendChild(control);
+      });
+      lbFig.appendChild(workNav);
+    }
+  }
+  function movePreview(direction){
+    var els=visibleArts(); if(!els.length) return;
+    var artwork=ART[Number(els[lbIndex].getAttribute('data-i'))];
+    var photos=window.KasvithaCMS.getArtworkImages(artwork);
+    if(photos.length>1){ photoIndex=(photoIndex+direction+photos.length)%photos.length; }
+    else { lbIndex+=direction; photoIndex=0; }
+    paint();
   }
   function openLB(i){
-    lastFocus = document.activeElement; lbIndex = i;
+    lastFocus = document.activeElement; lbIndex = i; photoIndex=0;
     lb.classList.add("open"); document.body.style.overflow="hidden"; paint(); $("#lbX").focus();
   }
   function closeLB(){
@@ -1482,16 +1487,16 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
     openLB(visibleArts().indexOf(el));
   });
   $("#lbX").addEventListener("click", closeLB);
-  $("#lbPrev").addEventListener("click", function(){ lbIndex--; paint(); });
-  $("#lbNext").addEventListener("click", function(){ lbIndex++; paint(); });
+  $("#lbPrev").addEventListener("click", function(){ movePreview(-1); });
+  $("#lbNext").addEventListener("click", function(){ movePreview(1); });
   lb.addEventListener("click", function(e){ if(e.target===lb) closeLB(); });
   document.addEventListener("keydown", function(e){
     if(!lb.classList.contains("open")) return;
     if(e.key==="Escape") closeLB();
-    if(e.key==="ArrowLeft"){ lbIndex--; paint(); }
-    if(e.key==="ArrowRight"){ lbIndex++; paint(); }
+    if(e.key==="ArrowLeft"){ e.preventDefault(); movePreview(-1); }
+    if(e.key==="ArrowRight"){ e.preventDefault(); movePreview(1); }
     if(e.key==="Tab"){
-      var f = $$("button", lb);
+      var f = $$("button:not([disabled]),a[href]", lb);
       var first = f[0], last = f[f.length-1];
       if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
       else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
@@ -1551,6 +1556,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   cacheOffsets();
   window.addEventListener("load", cacheOffsets);
   window.addEventListener("resize", cacheOffsets);
+  if(window.ResizeObserver) new ResizeObserver(cacheOffsets).observe(document.querySelector("main"));
 
   function onScroll(){
     var y = window.scrollY || document.documentElement.scrollTop;
@@ -1574,12 +1580,19 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
   }, {passive:true});
   onScroll();
 
+  if(location.hash){
+    var anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(anchor) requestAnimationFrame(function(){ anchor.scrollIntoView({behavior:"instant"}); cacheOffsets(); onScroll(); });
+  }
+
   $("#toTop").addEventListener("click", function(){
     window.scrollTo({top:0, behavior: reduce?"auto":"smooth"});
   });
 
   /* ---------- Typing effect ---------- */
   var words = ["Painter","MFA in Painting","Art Educator","Researcher"];
+  if(cms && cms.settings.roles) words = cms.settings.roles.split("\n").map(function(word){ return word.trim(); }).filter(Boolean);
+  if(!words.length) words = ["Painter"];
   var tEl = $("#typed");
   if(reduce){ tEl.textContent = words[0]; tEl.style.borderRight="none"; }
   else {
@@ -2088,13 +2101,13 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
     if(!ok){ $("#fstatus").textContent=""; firstBad.focus(); return; }
 
     var body = "Name: "+f.name.el.value.trim()+"\nEmail: "+f.email.el.value.trim()+"\n\n"+f.message.el.value.trim();
-    window.location.href = "mailto:kasvitha1994@gmail.com?subject="+
+    window.location.href = "mailto:"+encodeURIComponent(cms ? cms.settings.email : "kasvitha1994@gmail.com")+"?subject="+
       encodeURIComponent(f.subject.el.value.trim())+"&body="+encodeURIComponent(body);
-    $("#fstatus").textContent = "Opening your email app… if nothing happens, write to kasvitha1994@gmail.com";
+    $("#fstatus").textContent = "Opening your email app… if nothing happens, write to "+(cms ? cms.settings.email : "kasvitha1994@gmail.com");
     form.reset();
   });
 
-})();
+})().catch(function(error){ console.error("Portfolio could not initialise", error); document.body.classList.remove("is-loading"); var loader=document.getElementById("loader"); if(loader) loader.remove(); document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");}); });
 </script>
 </body>
 </html>

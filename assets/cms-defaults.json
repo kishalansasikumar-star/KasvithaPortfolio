@@ -1,0 +1,1996 @@
+{
+  "schema": {
+    "fields": [
+      {
+        "key": "field0",
+        "group": "branding",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field1",
+        "group": "branding",
+        "label": "Image",
+        "type": "image",
+        "kind": "src"
+      },
+      {
+        "key": "field2",
+        "group": "branding",
+        "label": "Image description",
+        "type": "text",
+        "kind": "alt"
+      },
+      {
+        "key": "field3",
+        "group": "navigation",
+        "label": "Image",
+        "type": "image",
+        "kind": "src"
+      },
+      {
+        "key": "field4",
+        "group": "navigation",
+        "label": "Image description",
+        "type": "text",
+        "kind": "alt"
+      },
+      {
+        "key": "field5",
+        "group": "navigation",
+        "label": "Name",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field6",
+        "group": "navigation",
+        "label": "Caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field7",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field8",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field9",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field10",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field11",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field12",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field13",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field14",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field15",
+        "group": "navigation",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field16",
+        "group": "home",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field17",
+        "group": "home",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field18",
+        "group": "home",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field19",
+        "group": "home",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field20",
+        "group": "home",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field21",
+        "group": "home",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field22",
+        "group": "home",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field23",
+        "group": "home",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field24",
+        "group": "home",
+        "label": "Image",
+        "type": "image",
+        "kind": "src"
+      },
+      {
+        "key": "field25",
+        "group": "home",
+        "label": "Image description",
+        "type": "text",
+        "kind": "alt"
+      },
+      {
+        "key": "field26",
+        "group": "home",
+        "label": "Value",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field27",
+        "group": "home",
+        "label": "Caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field33",
+        "group": "about",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field34",
+        "group": "about",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field35",
+        "group": "about",
+        "label": "Heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field36",
+        "group": "about",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field37",
+        "group": "about",
+        "label": "Heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field38",
+        "group": "about",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field39",
+        "group": "about",
+        "label": "Heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field40",
+        "group": "about",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field51",
+        "group": "education",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field52",
+        "group": "education",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field53",
+        "group": "education",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field69",
+        "group": "skills",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field70",
+        "group": "skills",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field71",
+        "group": "awards",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field72",
+        "group": "awards",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field73",
+        "group": "awards",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field74",
+        "group": "exhibitions",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field75",
+        "group": "exhibitions",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field76",
+        "group": "exhibitions",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field77",
+        "group": "gallery",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field78",
+        "group": "gallery",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field79",
+        "group": "gallery",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field80",
+        "group": "gallery",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field81",
+        "group": "gallery",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field82",
+        "group": "research",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field83",
+        "group": "research",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field96",
+        "group": "experience",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field97",
+        "group": "experience",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field113",
+        "group": "contact",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field114",
+        "group": "contact",
+        "label": "Section heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field115",
+        "group": "contact",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field116",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field117",
+        "group": "contact",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field118",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field119",
+        "group": "contact",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field120",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field121",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field122",
+        "group": "contact",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field123",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field124",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field125",
+        "group": "contact",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field126",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field127",
+        "group": "contact",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field128",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field129",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field130",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field131",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field132",
+        "group": "contact",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field133",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field134",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field135",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field136",
+        "group": "contact",
+        "label": "Label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field137",
+        "group": "contact",
+        "label": "Year / caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field138",
+        "group": "footer",
+        "label": "Image",
+        "type": "image",
+        "kind": "src"
+      },
+      {
+        "key": "field139",
+        "group": "footer",
+        "label": "Image description",
+        "type": "text",
+        "kind": "alt"
+      },
+      {
+        "key": "field140",
+        "group": "footer",
+        "label": "Name",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field141",
+        "group": "footer",
+        "label": "Caption",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field142",
+        "group": "footer",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field143",
+        "group": "footer",
+        "label": "Heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field144",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field145",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field146",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field147",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field148",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field149",
+        "group": "footer",
+        "label": "Heading",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field150",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field151",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field152",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field153",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field154",
+        "group": "footer",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "field155",
+        "group": "footer",
+        "label": "Description",
+        "type": "textarea",
+        "kind": "text"
+      },
+      {
+        "key": "field156",
+        "group": "footer",
+        "label": "Link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "field157",
+        "group": "footer",
+        "label": "Link destination",
+        "type": "link",
+        "kind": "href"
+      },
+      {
+        "key": "role-prefix",
+        "group": "home",
+        "label": "Role prefix",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "copyright",
+        "group": "footer",
+        "label": "Copyright text",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "credit-prefix",
+        "group": "footer",
+        "label": "Developer credit label",
+        "type": "text",
+        "kind": "text"
+      }
+    ],
+    "collections": {
+      "education": {
+        "label": "Education",
+        "static": true,
+        "fields": [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      },
+      "experience": {
+        "label": "Experience",
+        "static": true,
+        "fields": [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      },
+      "research": {
+        "label": "Research",
+        "static": true,
+        "fields": [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f3",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f4",
+            "label": "Link destination",
+            "type": "link",
+            "kind": "href"
+          },
+          {
+            "key": "f5",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          }
+        ]
+      },
+      "facts": {
+        "label": "Facts",
+        "static": true,
+        "fields": [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      },
+      "stats": {
+        "label": "Stats",
+        "static": true,
+        "fields": [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ]
+      },
+      "skills": {
+        "label": "Skills",
+        "fields": [
+          {
+            "key": "title",
+            "label": "Skill",
+            "type": "text"
+          },
+          {
+            "key": "description",
+            "label": "Description",
+            "type": "textarea"
+          }
+        ]
+      },
+      "awards": {
+        "label": "Awards",
+        "fields": [
+          {
+            "key": "t",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "key": "y",
+            "label": "Year",
+            "type": "text"
+          },
+          {
+            "key": "o",
+            "label": "Organisation",
+            "type": "text"
+          },
+          {
+            "key": "l",
+            "label": "Location",
+            "type": "text"
+          },
+          {
+            "key": "d",
+            "label": "Description",
+            "type": "textarea"
+          }
+        ]
+      },
+      "exhibitions": {
+        "label": "Exhibitions",
+        "fields": [
+          {
+            "key": "t",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "key": "y",
+            "label": "Year",
+            "type": "text"
+          },
+          {
+            "key": "p",
+            "label": "Venue",
+            "type": "text"
+          },
+          {
+            "key": "c",
+            "label": "Country",
+            "type": "text"
+          }
+        ]
+      },
+      "artworks": {
+        "label": "Artworks",
+        "fields": [
+          {
+            "key": "t",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "key": "c",
+            "label": "Category",
+            "type": "category"
+          },
+          {
+            "key": "cat",
+            "label": "Category label",
+            "type": "text"
+          },
+          {
+            "key": "y",
+            "label": "Year",
+            "type": "text"
+          },
+          {
+            "key": "m",
+            "label": "Medium",
+            "type": "text"
+          },
+          {
+            "key": "s",
+            "label": "Dimensions",
+            "type": "text"
+          },
+          {
+            "key": "src",
+            "label": "Image",
+            "type": "image"
+          },
+          {
+            "key": "h",
+            "label": "Image height at 400px width",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    "settings": [
+      {
+        "key": "title",
+        "label": "Browser / search title"
+      },
+      {
+        "key": "description",
+        "label": "Search description",
+        "type": "textarea"
+      },
+      {
+        "key": "email",
+        "label": "Contact form recipient email",
+        "type": "email"
+      },
+      {
+        "key": "canonical",
+        "label": "Public website URL",
+        "type": "url"
+      },
+      {
+        "key": "roles",
+        "label": "Animated roles - one per line",
+        "type": "textarea"
+      },
+      {
+        "key": "privacyTitle",
+        "label": "Privacy heading",
+        "type": "text"
+      },
+      {
+        "key": "privacyText",
+        "label": "Privacy text",
+        "type": "textarea"
+      }
+    ]
+  },
+  "static": {
+    "education": {
+      "templates": [
+        "<div class=\"tl-item reveal\">\n        <div class=\"glass tl-card\">\n          <span class=\"tl-year\" data-cms-text=\"f0\">2022 - 2024</span>\n          <h3 data-cms-text=\"f1\">Master of Fine Arts (MFA) in Painting</h3>\n          <p data-cms-text=\"f2\">Kurukshetra University, Kurukshetra, Haryana, India · First Class, CGPA 8.43 · Medium of instruction: English</p>\n        </div>\n      </div>",
+        "<div class=\"tl-item reveal\">\n        <div class=\"glass tl-card\">\n          <span class=\"tl-year\" data-cms-text=\"f0\">2016 - 2020</span>\n          <h3 data-cms-text=\"f1\">Bachelor of Fine Arts (BFA), Visual &amp; Technological Arts</h3>\n          <p data-cms-text=\"f2\">Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka · First Class, GPA 3.71</p>\n        </div>\n      </div>",
+        "<div class=\"tl-item reveal\">\n        <div class=\"glass tl-card\">\n          <span class=\"tl-year\" data-cms-text=\"f0\">2019 · 5 months</span>\n          <h3 data-cms-text=\"f1\">Computer Graphic Designer - NVQ Level 4</h3>\n          <p data-cms-text=\"f2\">Vivekananda College of Technology, Batticaloa, Sri Lanka</p>\n        </div>\n      </div>",
+        "<div class=\"tl-item reveal\">\n        <div class=\"glass tl-card\">\n          <span class=\"tl-year\" data-cms-text=\"f0\">2014</span>\n          <h3 data-cms-text=\"f1\">G.C.E. Advanced Level Examination</h3>\n          <p data-cms-text=\"f2\">Result: 2B &amp; C · STR / Ranamadu Hindu Maha Vidyalayam, Central Camp, Ampara, Sri Lanka</p>\n        </div>\n      </div>",
+        "<div class=\"tl-item reveal\">\n        <div class=\"glass tl-card\">\n          <span class=\"tl-year\" data-cms-text=\"f0\">2011 &amp; 2012</span>\n          <h3 data-cms-text=\"f1\">G.C.E. Ordinary Level Examination</h3>\n          <p data-cms-text=\"f2\">Result: A, B, 2C &amp; 6S · STR / Ranamadu Hindu Maha Vidyalayam, Central Camp, Ampara, Sri Lanka</p>\n        </div>\n      </div>"
+      ],
+      "fields": [
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      ],
+      "group": "education"
+    },
+    "experience": {
+      "templates": [
+        "<div class=\"tl-item reveal\"><div class=\"glass tl-card\">\n        <span class=\"tl-year\" data-cms-text=\"f0\">2021 - 2022</span>\n        <h3 data-cms-text=\"f1\">Temporary Instructor · 1 year 3 months</h3>\n        <p data-cms-text=\"f2\">Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Delivered course\n        lectures and studio guidance to undergraduate visual arts students.</p>\n      </div></div>",
+        "<div class=\"tl-item reveal\"><div class=\"glass tl-card\">\n        <span class=\"tl-year\" data-cms-text=\"f0\">2021</span>\n        <h3 data-cms-text=\"f1\">Workshop - The Role of Youth in Reconciliation</h3>\n        <p data-cms-text=\"f2\">Batticaloa, Sri Lanka. Community art workshop with young participants.</p>\n      </div></div>",
+        "<div class=\"tl-item reveal\"><div class=\"glass tl-card\">\n        <span class=\"tl-year\" data-cms-text=\"f0\">2019</span>\n        <h3 data-cms-text=\"f1\">Workshop for Children</h3>\n        <p data-cms-text=\"f2\">Batticaloa, Sri Lanka. Introductory drawing and painting sessions for schoolchildren.</p>\n      </div></div>",
+        "<div class=\"tl-item reveal\"><div class=\"glass tl-card\">\n        <span class=\"tl-year\" data-cms-text=\"f0\">2018</span>\n        <h3 data-cms-text=\"f1\">Art for Right - South Asia Human Rights Festival</h3>\n        <p data-cms-text=\"f2\">National Film Corporation, Colombo, Sri Lanka.</p>\n      </div></div>",
+        "<div class=\"tl-item reveal\"><div class=\"glass tl-card\">\n        <span class=\"tl-year\" data-cms-text=\"f0\">2012 - 2013</span>\n        <h3 data-cms-text=\"f1\">School Scout Group Member</h3>\n        <p data-cms-text=\"f2\">Participated in numerous camps and group leadership activities.</p>\n      </div></div>"
+      ],
+      "fields": [
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      ],
+      "group": "experience"
+    },
+    "research": {
+      "templates": [
+        "<article class=\"glass res reveal\">\n        <span class=\"yr\" data-cms-text=\"f0\">2022 - 2024</span>\n        <h3 data-cms-text=\"f1\">A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka</h3>\n        <p class=\"uni\" data-cms-text=\"f2\">Kurukshetra University, Kurukshetra, Haryana, India</p>\n        <p data-cms-text=\"f3\">An MFA research book documenting the life, technique and legacy of Easwararajah Kularaj, tracing how\n        Sri Lankan traditional painting has been carried forward through a single practitioner's body of work.</p>\n        <a class=\"btn\" href=\"Somasekaram-Kasvitha-CV.pdf\" download data-cms-href=\"f4\"><span data-cms-text=\"f5\">Request Copy</span></a>\n      </article>",
+        "<article class=\"glass res reveal\">\n        <span class=\"yr\" data-cms-text=\"f0\">2019 - 2020</span>\n        <h3 data-cms-text=\"f1\">A Research on the Art Growth in Pottery and the Change of Its Designs</h3>\n        <p class=\"uni\" data-cms-text=\"f2\">Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka</p>\n        <p data-cms-text=\"f3\">A BFA research study on the evolution of pottery as an art form in Sri Lanka and the shifting design\n        vocabulary of its surfaces, forms and ornamentation over time.</p>\n        <a class=\"btn\" href=\"Somasekaram-Kasvitha-CV.pdf\" download data-cms-href=\"f4\"><span data-cms-text=\"f5\">Request Copy</span></a>\n      </article>"
+      ],
+      "fields": [
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f3",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f4",
+            "label": "Link destination",
+            "type": "link",
+            "kind": "href"
+          },
+          {
+            "key": "f5",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Heading",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f2",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f3",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          },
+          {
+            "key": "f4",
+            "label": "Link destination",
+            "type": "link",
+            "kind": "href"
+          },
+          {
+            "key": "f5",
+            "label": "Year / caption",
+            "type": "text",
+            "kind": "text"
+          }
+        ]
+      ],
+      "group": "research"
+    },
+    "facts": {
+      "templates": [
+        "<div class=\"glass fact reveal\"><small data-cms-text=\"f0\">Languages</small><p data-cms-text=\"f1\">Tamil - mother tongue<br />English - fluent</p></div>",
+        "<div class=\"glass fact reveal\"><small data-cms-text=\"f0\">Based in</small><p data-cms-text=\"f1\">Ampara, Sri Lanka</p></div>",
+        "<div class=\"glass fact reveal\"><small data-cms-text=\"f0\">Date of Birth</small><p data-cms-text=\"f1\">02 September 1994</p></div>",
+        "<div class=\"glass fact reveal\"><small data-cms-text=\"f0\">Nationality</small><p data-cms-text=\"f1\">Sri Lankan</p></div>",
+        "<div class=\"glass fact reveal\"><small data-cms-text=\"f0\">Status</small><p data-cms-text=\"f1\">Married</p></div>"
+      ],
+      "fields": [
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "f1",
+            "label": "Description",
+            "type": "textarea",
+            "kind": "text"
+          }
+        ]
+      ],
+      "group": "about"
+    },
+    "stats": {
+      "templates": [
+        "<div class=\"stat reveal\"><b data-count=\"7\" data-cms-data-count=\"count\" data-cms-data-suffix=\"suffix\">0</b><small data-cms-text=\"f0\">Awards &amp; Honors</small></div>",
+        "<div class=\"stat reveal\"><b data-count=\"13\" data-cms-data-count=\"count\" data-cms-data-suffix=\"suffix\">0</b><small data-cms-text=\"f0\">Exhibitions &amp; Workshops</small></div>",
+        "<div class=\"stat reveal\"><b data-count=\"2\" data-cms-data-count=\"count\" data-cms-data-suffix=\"suffix\">0</b><small data-cms-text=\"f0\">Research Books</small></div>",
+        "<div class=\"stat reveal\"><b data-count=\"15\" data-suffix=\" mo\" data-cms-data-count=\"count\" data-cms-data-suffix=\"suffix\">0</b><small data-cms-text=\"f0\">Teaching Experience</small></div>",
+        "<div class=\"stat reveal\"><b data-count=\"3\" data-cms-data-count=\"count\" data-cms-data-suffix=\"suffix\">0</b><small data-cms-text=\"f0\">Countries Exhibited</small></div>"
+      ],
+      "fields": [
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ],
+        [
+          {
+            "key": "f0",
+            "label": "Caption",
+            "type": "text",
+            "kind": "text"
+          },
+          {
+            "key": "count",
+            "label": "Count",
+            "type": "number",
+            "kind": "data-count"
+          },
+          {
+            "key": "suffix",
+            "label": "Number suffix",
+            "type": "text",
+            "kind": "data-suffix"
+          }
+        ]
+      ],
+      "group": "home"
+    }
+  },
+  "content": {
+    "fields": {
+      "field0": "Skip to content",
+      "field1": "img/logo-md.webp",
+      "field2": "SK",
+      "field3": "img/logo-sm.webp",
+      "field4": "SK",
+      "field5": "Somasekaram Kasvitha",
+      "field6": "Artist",
+      "field7": "Home",
+      "field8": "About",
+      "field9": "Education",
+      "field10": "Awards",
+      "field11": "Gallery",
+      "field12": "Exhibitions",
+      "field13": "Research",
+      "field14": "Experience",
+      "field15": "Contact",
+      "field16": "Painter · Sri Lanka → India → Nepal",
+      "field17": "Somasekaram",
+      "field18": "Kasvitha",
+      "field19": "An award-winning painter from Ampara, Sri Lanka, holding a First Class Master of Fine Arts in Painting from Kurukshetra University, India. My practice moves between traditional South Asian idioms and contemporary painting, and has been shown in exhibitions and workshops across Sri Lanka, India and Nepal.",
+      "field20": "View Gallery",
+      "field21": "Somasekaram-Kasvitha-CV.pdf",
+      "field22": "Download CV",
+      "field23": "Contact Me",
+      "field24": "img/logo-lg.webp",
+      "field25": "Somasekaram Kasvitha - Logo",
+      "field26": "MFA",
+      "field27": "Painting, 2024",
+      "field33": "About",
+      "field34": "A practice shaped by two traditions",
+      "field35": "Career Objective",
+      "field36": "To utilise my skills and abilities in a relevant profession at the highest standard, and to achieve professional satisfaction by meeting higher responsibilities and involving myself in competent work areas within a challenging environment - contributing positively to the organisations I work with.",
+      "field37": "Professional Summary",
+      "field38": "I completed a Bachelor of Fine Arts in Visual & Technological Arts at the Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka, graduating with First Class honours, before earning a First Class Master of Fine Arts in Painting from Kurukshetra University, Haryana, India, under a Maulana Azad Scholarship from the Government of India. Alongside studio practice I have taught as a Temporary Instructor, led workshops for children and youth, and completed two research books on Sri Lankan traditional painting and pottery.",
+      "field39": "Personal Introduction",
+      "field40": "Born in 1994 and raised in Central Camp, Ampara, I work primarily in painting and drawing, with formal training in graphic design. My exhibitions have taken me from Batticaloa to Chandigarh, Kurukshetra, Uttar Pradesh, Himachal Pradesh, Kolkata and Kathmandu - each place adding something to how I look at colour, surface and figure.",
+      "field51": "Education",
+      "field52": "Academic journey",
+      "field53": "From Ranamadu Hindu Maha Vidyalayam in Ampara to a First Class MFA in Painting in Haryana, India.",
+      "field69": "Skills",
+      "field70": "What I bring to the studio",
+      "field71": "Awards & Honors",
+      "field72": "Recognition",
+      "field73": "Seven awards, honours and scholarships received between 2022 and 2024 in Sri Lanka and India.",
+      "field74": "Exhibitions & Workshops",
+      "field75": "Where the work has travelled",
+      "field76": "No exhibitions in this region.",
+      "field77": "Gallery",
+      "field78": "Selected artworks",
+      "field79": "Search artworks",
+      "field80": "Show More",
+      "field81": "No artworks match your search.",
+      "field82": "Research",
+      "field83": "Written work",
+      "field96": "Experience",
+      "field97": "Teaching & community",
+      "field113": "Contact",
+      "field114": "Let's work together",
+      "field115": "Commissions, exhibitions, teaching invitations and collaborations are all welcome.",
+      "field116": "Phone",
+      "field117": "+94 75 242 4419",
+      "field118": "tel:+94752424419",
+      "field119": "+94 77 632 9437",
+      "field120": "tel:+94776329437",
+      "field121": "Email",
+      "field122": "kasvitha1994@gmail.com",
+      "field123": "mailto:kasvitha1994@gmail.com",
+      "field124": "Address",
+      "field125": "No 11/117, Central Camp, Division 04,\nAmpara (32300), Sri Lanka",
+      "field126": "WhatsApp",
+      "field127": "Message on WhatsApp",
+      "field128": "https://wa.me/94752424419",
+      "field129": "Social Connect",
+      "field130": "mailto:kasvitha1994@gmail.com",
+      "field131": "https://wa.me/94752424419",
+      "field132": "tel:+94752424419",
+      "field133": "Your name",
+      "field134": "Email address",
+      "field135": "Subject",
+      "field136": "Message",
+      "field137": "Send Message",
+      "field138": "img/logo-sm.webp",
+      "field139": "SK",
+      "field140": "Somasekaram Kasvitha",
+      "field141": "Artist",
+      "field142": "Painter and art educator based in Ampara, Sri Lanka. MFA in Painting, Kurukshetra University, India.",
+      "field143": "Quick Links",
+      "field144": "About",
+      "field145": "Education",
+      "field146": "Awards",
+      "field147": "Gallery",
+      "field148": "Exhibitions",
+      "field149": "More",
+      "field150": "Research",
+      "field151": "Experience",
+      "field152": "Contact",
+      "field153": "Download CV",
+      "field154": "Somasekaram-Kasvitha-CV.pdf",
+      "field155": "All artwork and creative content featured on this website are the exclusive intellectual property of Somasekaram Kasvitha.",
+      "field156": "Kishalan Sasikumar",
+      "field157": "https://kishalan.netlify.app/",
+      "role-prefix": "Artist ·",
+      "copyright": "Somasekaram Kasvitha. All Rights Reserved.",
+      "credit-prefix": "Designed & Developed by"
+    },
+    "collections": {
+      "education": [
+        {
+          "template": 0,
+          "values": {
+            "f0": "2022 - 2024",
+            "f1": "Master of Fine Arts (MFA) in Painting",
+            "f2": "Kurukshetra University, Kurukshetra, Haryana, India · First Class, CGPA 8.43 · Medium of instruction: English"
+          }
+        },
+        {
+          "template": 1,
+          "values": {
+            "f0": "2016 - 2020",
+            "f1": "Bachelor of Fine Arts (BFA), Visual & Technological Arts",
+            "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka · First Class, GPA 3.71"
+          }
+        },
+        {
+          "template": 2,
+          "values": {
+            "f0": "2019 · 5 months",
+            "f1": "Computer Graphic Designer - NVQ Level 4",
+            "f2": "Vivekananda College of Technology, Batticaloa, Sri Lanka"
+          }
+        },
+        {
+          "template": 3,
+          "values": {
+            "f0": "2014",
+            "f1": "G.C.E. Advanced Level Examination",
+            "f2": "Result: 2B & C · STR / Ranamadu Hindu Maha Vidyalayam, Central Camp, Ampara, Sri Lanka"
+          }
+        },
+        {
+          "template": 4,
+          "values": {
+            "f0": "2011 & 2012",
+            "f1": "G.C.E. Ordinary Level Examination",
+            "f2": "Result: A, B, 2C & 6S · STR / Ranamadu Hindu Maha Vidyalayam, Central Camp, Ampara, Sri Lanka"
+          }
+        }
+      ],
+      "experience": [
+        {
+          "template": 0,
+          "values": {
+            "f0": "2021 - 2022",
+            "f1": "Temporary Instructor · 1 year 3 months",
+            "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Delivered course lectures and studio guidance to undergraduate visual arts students."
+          }
+        },
+        {
+          "template": 1,
+          "values": {
+            "f0": "2021",
+            "f1": "Workshop - The Role of Youth in Reconciliation",
+            "f2": "Batticaloa, Sri Lanka. Community art workshop with young participants."
+          }
+        },
+        {
+          "template": 2,
+          "values": {
+            "f0": "2019",
+            "f1": "Workshop for Children",
+            "f2": "Batticaloa, Sri Lanka. Introductory drawing and painting sessions for schoolchildren."
+          }
+        },
+        {
+          "template": 3,
+          "values": {
+            "f0": "2018",
+            "f1": "Art for Right - South Asia Human Rights Festival",
+            "f2": "National Film Corporation, Colombo, Sri Lanka."
+          }
+        },
+        {
+          "template": 4,
+          "values": {
+            "f0": "2012 - 2013",
+            "f1": "School Scout Group Member",
+            "f2": "Participated in numerous camps and group leadership activities."
+          }
+        }
+      ],
+      "research": [
+        {
+          "template": 0,
+          "values": {
+            "f0": "2022 - 2024",
+            "f1": "A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka",
+            "f2": "Kurukshetra University, Kurukshetra, Haryana, India",
+            "f3": "An MFA research book documenting the life, technique and legacy of Easwararajah Kularaj, tracing how Sri Lankan traditional painting has been carried forward through a single practitioner's body of work.",
+            "f4": "Somasekaram-Kasvitha-CV.pdf",
+            "f5": "Request Copy"
+          }
+        },
+        {
+          "template": 1,
+          "values": {
+            "f0": "2019 - 2020",
+            "f1": "A Research on the Art Growth in Pottery and the Change of Its Designs",
+            "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka",
+            "f3": "A BFA research study on the evolution of pottery as an art form in Sri Lanka and the shifting design vocabulary of its surfaces, forms and ornamentation over time.",
+            "f4": "Somasekaram-Kasvitha-CV.pdf",
+            "f5": "Request Copy"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "template": 0,
+          "values": {
+            "f0": "Languages",
+            "f1": "Tamil - mother tongue\nEnglish - fluent"
+          }
+        },
+        {
+          "template": 1,
+          "values": {
+            "f0": "Based in",
+            "f1": "Ampara, Sri Lanka"
+          }
+        },
+        {
+          "template": 2,
+          "values": {
+            "f0": "Date of Birth",
+            "f1": "02 September 1994"
+          }
+        },
+        {
+          "template": 3,
+          "values": {
+            "f0": "Nationality",
+            "f1": "Sri Lankan"
+          }
+        },
+        {
+          "template": 4,
+          "values": {
+            "f0": "Status",
+            "f1": "Married"
+          }
+        }
+      ],
+      "stats": [
+        {
+          "template": 0,
+          "values": {
+            "f0": "Awards & Honors",
+            "count": "7",
+            "suffix": ""
+          }
+        },
+        {
+          "template": 1,
+          "values": {
+            "f0": "Exhibitions & Workshops",
+            "count": "13",
+            "suffix": ""
+          }
+        },
+        {
+          "template": 2,
+          "values": {
+            "f0": "Research Books",
+            "count": "2",
+            "suffix": ""
+          }
+        },
+        {
+          "template": 3,
+          "values": {
+            "f0": "Teaching Experience",
+            "count": "15",
+            "suffix": " mo"
+          }
+        },
+        {
+          "template": 4,
+          "values": {
+            "f0": "Countries Exhibited",
+            "count": "3",
+            "suffix": ""
+          }
+        }
+      ],
+      "skills": [
+        {
+          "title": "Painting & Drawing",
+          "description": "Oil, watercolour and mixed media across figure, landscape and traditional subjects."
+        },
+        {
+          "title": "Creativity & Innovation",
+          "description": "Developing original visual concepts and translating them into finished works."
+        },
+        {
+          "title": "Course Lectures",
+          "description": "Delivering structured studio lectures and critique to undergraduate art students."
+        },
+        {
+          "title": "Leadership & Group Activity",
+          "description": "Leading workshops, group projects and community art initiatives."
+        },
+        {
+          "title": "Visual Communication",
+          "description": "Composing images that carry meaning clearly across cultures and audiences."
+        },
+        {
+          "title": "Art & Design",
+          "description": "Applied design thinking across print, layout and visual identity."
+        },
+        {
+          "title": "Graphic Design",
+          "description": "NVQ Level 4 certified computer graphic designer."
+        },
+        {
+          "title": "Time Management",
+          "description": "Delivering exhibition-ready bodies of work to deadline."
+        }
+      ],
+      "awards": [
+        {
+          "y": "2024",
+          "t": "Kalawant Award",
+          "o": "Lalit Kala Academy",
+          "l": "Uttar Pradesh, India",
+          "d": "Awarded at a group show of visual and performing arts."
+        },
+        {
+          "y": "2024",
+          "t": "28th Annual Art Exhibition Award (Painting)",
+          "o": "Department of Fine Arts, Kurukshetra University",
+          "l": "Haryana, India",
+          "d": "Painting award at the university's 28th annual exhibition."
+        },
+        {
+          "y": "2024",
+          "t": "International Art Maestro Award - 1st Position",
+          "o": "Kavitha Art Gallery",
+          "l": "Kolkata, West Bengal, India",
+          "d": "First position in the 4th International Online Art Exhibition and Competition."
+        },
+        {
+          "y": "2024",
+          "t": "International Roerich Memorial Trust Award",
+          "o": "International Roerich Memorial Trust",
+          "l": "Naggar, Kullu, Himachal Pradesh, India",
+          "d": "Awarded during an international exhibition and workshop."
+        },
+        {
+          "y": "2023",
+          "t": "Award of Honor",
+          "o": "Directorate of Distance Education",
+          "l": "Kurukshetra, Haryana, India",
+          "d": "Recognition at the Wall Painting Workshop-cum-Competition."
+        },
+        {
+          "y": "2022",
+          "t": "Maulana Azad Scholarship",
+          "o": "Government of India",
+          "l": "India",
+          "d": "National scholarship supporting the Master of Fine Arts in Painting."
+        },
+        {
+          "y": "2022",
+          "t": "Honor of Achieving Through Learning",
+          "o": "Navaladi Ganesha Community Development Organization",
+          "l": "Central Camp, Ampara, Sri Lanka",
+          "d": "Community honour for academic and artistic achievement."
+        }
+      ],
+      "exhibitions": [
+        {
+          "y": "2024",
+          "t": "Visual and Performing Art Exhibition “Kalawant”",
+          "p": "Lalit Kala Academy, Uttar Pradesh",
+          "c": "India"
+        },
+        {
+          "y": "2024",
+          "t": "International Art Exhibition",
+          "p": "Classic Art Gallery, Lalitpur, Kathmandu",
+          "c": "Nepal"
+        },
+        {
+          "y": "2024",
+          "t": "29th International Art Exhibition",
+          "p": "Punjab Kala Bhawan, Chandigarh",
+          "c": "India"
+        },
+        {
+          "y": "2024",
+          "t": "Exhibition & Workshop of Painting, Sculpture, Photography",
+          "p": "Kullu, Manali, Himachal Pradesh",
+          "c": "India"
+        },
+        {
+          "y": "2024",
+          "t": "“Mythic” Solo Painting Art Exhibition",
+          "p": "Kurukshetra University, Haryana",
+          "c": "India"
+        },
+        {
+          "y": "2024",
+          "t": "28th Annual Art Exhibition",
+          "p": "Kurukshetra University, Haryana",
+          "c": "India"
+        },
+        {
+          "y": "2023",
+          "t": "27th Annual Art Exhibition",
+          "p": "Kurukshetra University, Kurukshetra",
+          "c": "India"
+        },
+        {
+          "y": "2021",
+          "t": "“Art Diary” Solo Exhibition",
+          "p": "Swami Vipulanandha Institute of Aesthetic Studies, Batticaloa",
+          "c": "Sri Lanka"
+        },
+        {
+          "y": "2021",
+          "t": "Workshop - The Role of Youth in Reconciliation",
+          "p": "Batticaloa",
+          "c": "Sri Lanka"
+        },
+        {
+          "y": "2020",
+          "t": "Kalaiyaazhi Art's Festival - Painting & Sculpture Exhibition",
+          "p": "Swami Vipulanandha Institute of Aesthetic Studies, Batticaloa",
+          "c": "Sri Lanka"
+        },
+        {
+          "y": "2019",
+          "t": "Workshop for Children",
+          "p": "Batticaloa",
+          "c": "Sri Lanka"
+        },
+        {
+          "y": "2017",
+          "t": "Wood Cut Printing Exhibition",
+          "p": "Swami Vipulanandha Institute of Aesthetic Studies, Batticaloa",
+          "c": "Sri Lanka"
+        },
+        {
+          "y": "2017",
+          "t": "Exhibition in Art and Craft",
+          "p": "Batticaloa",
+          "c": "Sri Lanka"
+        }
+      ],
+      "artworks": []
+    },
+    "settings": {
+      "title": "Somasekaram Kasvitha - Artist & Painter | MFA Portfolio",
+      "description": "Portfolio of Somasekaram Kasvitha, Sri Lankan artist and painter with an MFA from Kurukshetra University. Award-winning works exhibited across Sri Lanka, India and Nepal.",
+      "email": "kasvitha1994@gmail.com",
+      "canonical": "https://kasvitha-artist.netlify.app/",
+      "roles": "Painter\nMFA in Painting\nArt Educator\nResearcher",
+      "privacyTitle": "Privacy",
+      "privacyText": "This portfolio does not use analytics or store contact form messages. The contact form opens the visitor's email app. Google Fonts and Supabase may receive connection information when the site loads."
+    }
+  }
+}

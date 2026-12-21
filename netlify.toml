@@ -1,0 +1,16 @@
+[[redirects]]
+  from = "/kasvithaadmin"
+  to = "/kasvithaadmin/index.html"
+  status = 200
+
+[[headers]]
+  for = "/kasvithaadmin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/assets/cms-defaults.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
