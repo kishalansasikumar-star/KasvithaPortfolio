@@ -41,7 +41,7 @@
         const value = String(values[key] ?? '');
         if (kind === 'text') { el.textContent = value; if (value.includes('\n')) el.style.whiteSpace = 'pre-line'; }
         else if (kind === 'href' || kind === 'src') {
-          if (safeURL(value, kind === 'src')) el.setAttribute(kind, value);
+          if (safeURL(value, kind === 'src')) el.setAttribute(kind, /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value) ? value : '/' + value);
         } else el.setAttribute(kind, value);
       });
     }
@@ -59,13 +59,17 @@
         container.appendChild(template.content);
       });
     }
-    document.title = content.settings.title;
+    const page = document.body.dataset.page;
+    const isHome = !page || page === 'home';
+    const artistName = document.querySelector('.brand-txt strong')?.textContent || 'Somasekaram Kasvitha';
+    const pageLabels = { gallery: 'Gallery', about: 'About the Artist', awards: 'Awards and Exhibitions', research: 'Art Research', contact: 'Contact' };
+    document.title = isHome ? content.settings.title : pageLabels[page] + ' | ' + artistName;
     document.querySelector('#privacy-title').textContent = content.settings.privacyTitle || 'Privacy';
     document.querySelector('#privacy-copy').textContent = content.settings.privacyText || '';
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'])
-      document.querySelector(selector)?.setAttribute('content', content.settings.description);
+      if (isHome) document.querySelector(selector)?.setAttribute('content', content.settings.description);
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
-      document.querySelector(selector)?.setAttribute('content', content.settings.title);
+      document.querySelector(selector)?.setAttribute('content', document.title);
     // The deployed HTML owns the canonical URL. Older database settings must
     // never switch crawlers back to the retired Netlify website after rendering.
     const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || content.settings.canonical;
@@ -73,15 +77,28 @@
     document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', canonical);
     // Avoid publishing stale personal details in structured data after editing the page.
     const structured = document.querySelector('script[type="application/ld+json"]');
-    if (structured) structured.textContent = JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Person',
-      name: document.querySelector('.brand-txt strong')?.textContent || 'Somasekaram Kasvitha',
-      jobTitle: 'Artist and Painter', url: canonical, email: content.settings.email,
-      image: document.querySelector('meta[property="og:image"]')?.getAttribute('content')
-    });
+    if (structured) {
+      const person = { '@type': 'Person', '@id': 'https://kasvitha-artist.vercel.app/#artist', name: artistName,
+        jobTitle: 'Artist and Painter', url: 'https://kasvitha-artist.vercel.app/', email: content.settings.email,
+        image: document.querySelector('meta[property="og:image"]')?.getAttribute('content') };
+      structured.textContent = JSON.stringify({ '@context': 'https://schema.org',
+        '@type': page === 'about' ? 'ProfilePage' : ['gallery', 'awards', 'research'].includes(page) ? 'CollectionPage' : 'WebPage',
+        name: document.title, url: canonical, description: document.querySelector('meta[name="description"]')?.getAttribute('content'), mainEntity: person });
+    }
   }
   function validate(content, defaults) {
     if (!content || !content.fields || !content.settings || !content.collections) throw new Error('Invalid content document.');
+    // Refresh only unchanged original copy in older publications. Custom edits,
+    // artwork uploads and newly added collection entries stay as published.
+    content = JSON.parse(JSON.stringify(content));
+    for (const update of defaults.copyUpdates || []) {
+      let parent = content;
+      for (const key of update.path.slice(0, -1)) parent = parent?.[key];
+      const key = update.path[update.path.length - 1];
+      if (parent && parent[key] === update.from) parent[key] = update.to;
+    }
+    if (content.fields['nav-skills'] === undefined) content.fields['nav-skills'] = defaults.content.fields['nav-skills'];
+    if (content.fields['nav-awards-exhibitions'] === undefined) content.fields['nav-awards-exhibitions'] = defaults.content.fields['nav-awards-exhibitions'];
     for (const field of defaults.schema.fields) {
       const value = content.fields[field.key];
       if (typeof value !== 'string') throw new Error('Missing field: ' + field.label);

@@ -728,6 +728,20 @@
         "label": "Developer credit label",
         "type": "text",
         "kind": "text"
+      },
+      {
+        "key": "nav-skills",
+        "group": "navigation",
+        "label": "Skills link label",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "nav-awards-exhibitions",
+        "group": "navigation",
+        "label": "Awards and exhibitions link label",
+        "type": "text",
+        "kind": "text"
       }
     ],
     "collections": {
@@ -1539,49 +1553,49 @@
       "field13": "Research",
       "field14": "Experience",
       "field15": "Contact",
-      "field16": "Painter · Sri Lanka → India → Nepal",
+      "field16": "Painter and art educator | Sri Lanka",
       "field17": "Somasekaram",
       "field18": "Kasvitha",
-      "field19": "An award-winning painter from Ampara, Sri Lanka, holding a First Class Master of Fine Arts in Painting from Kurukshetra University, India. My practice moves between traditional South Asian idioms and contemporary painting, and has been shown in exhibitions and workshops across Sri Lanka, India and Nepal.",
+      "field19": "I am an award-winning painter and art educator from Ampara, Sri Lanka. My work brings together traditional South Asian art and contemporary painting. I hold an MFA in Painting from Kurukshetra University, India, and have exhibited in Sri Lanka, India and Nepal.",
       "field20": "View Gallery",
       "field21": "Somasekaram-Kasvitha-CV.pdf",
       "field22": "Download CV",
       "field23": "Contact Me",
       "field24": "img/logo-lg.webp",
-      "field25": "Somasekaram Kasvitha - Logo",
+      "field25": "Portrait of Somasekaram Kasvitha",
       "field26": "MFA",
       "field27": "Painting, 2024",
       "field33": "About",
-      "field34": "A practice shaped by two traditions",
-      "field35": "Career Objective",
-      "field36": "To utilise my skills and abilities in a relevant profession at the highest standard, and to achieve professional satisfaction by meeting higher responsibilities and involving myself in competent work areas within a challenging environment - contributing positively to the organisations I work with.",
-      "field37": "Professional Summary",
-      "field38": "I completed a Bachelor of Fine Arts in Visual & Technological Arts at the Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka, graduating with First Class honours, before earning a First Class Master of Fine Arts in Painting from Kurukshetra University, Haryana, India, under a Maulana Azad Scholarship from the Government of India. Alongside studio practice I have taught as a Temporary Instructor, led workshops for children and youth, and completed two research books on Sri Lankan traditional painting and pottery.",
-      "field39": "Personal Introduction",
-      "field40": "Born in 1994 and raised in Central Camp, Ampara, I work primarily in painting and drawing, with formal training in graphic design. My exhibitions have taken me from Batticaloa to Chandigarh, Kurukshetra, Uttar Pradesh, Himachal Pradesh, Kolkata and Kathmandu - each place adding something to how I look at colour, surface and figure.",
+      "field34": "About the artist",
+      "field35": "My art practice",
+      "field36": "I work mainly in painting and drawing, exploring traditional South Asian art through contemporary painting. My practice draws on my training, research and experience of exhibiting across Sri Lanka, India and Nepal.",
+      "field37": "Education and teaching",
+      "field38": "I hold a First Class BFA from Eastern University, Sri Lanka, and a First Class MFA in Painting from Kurukshetra University, India. A Maulana Azad Scholarship supported my postgraduate studies. I have taught undergraduate art students, led workshops for children and young people, and completed two research books on traditional painting and pottery.",
+      "field39": "My background",
+      "field40": "I was born in 1994 and grew up in Central Camp, Ampara. Alongside painting and drawing, I trained in graphic design. Exhibitions in Sri Lanka, India and Nepal have helped shape my approach to colour, surface and the human figure.",
       "field51": "Education",
-      "field52": "Academic journey",
-      "field53": "From Ranamadu Hindu Maha Vidyalayam in Ampara to a First Class MFA in Painting in Haryana, India.",
+      "field52": "Education and training",
+      "field53": "Formal studies in fine art, painting and graphic design, including First Class BFA and MFA degrees.",
       "field69": "Skills",
-      "field70": "What I bring to the studio",
-      "field71": "Awards & Honors",
-      "field72": "Recognition",
-      "field73": "Seven awards, honours and scholarships received between 2022 and 2024 in Sri Lanka and India.",
-      "field74": "Exhibitions & Workshops",
-      "field75": "Where the work has travelled",
-      "field76": "No exhibitions in this region.",
+      "field70": "Art and teaching skills",
+      "field71": "Awards and honours",
+      "field72": "Awards and recognition",
+      "field73": "Awards, honours and scholarships received in Sri Lanka and India between 2022 and 2024.",
+      "field74": "Exhibitions and workshops",
+      "field75": "Exhibitions and workshops",
+      "field76": "No exhibitions listed for this country.",
       "field77": "Gallery",
-      "field78": "Selected artworks",
+      "field78": "Paintings and drawings",
       "field79": "Search artworks",
       "field80": "Show More",
       "field81": "No artworks match your search.",
       "field82": "Research",
-      "field83": "Written work",
+      "field83": "Art research",
       "field96": "Experience",
-      "field97": "Teaching & community",
+      "field97": "Teaching and community work",
       "field113": "Contact",
-      "field114": "Let's work together",
-      "field115": "Commissions, exhibitions, teaching invitations and collaborations are all welcome.",
+      "field114": "Get in touch",
+      "field115": "Contact me about painting commissions, exhibitions, teaching opportunities or collaborations.",
       "field116": "Phone",
       "field117": "+94 75 242 4419",
       "field118": "tel:+94752424419",
@@ -1626,7 +1640,9 @@
       "field157": "https://kishalan.netlify.app/",
       "role-prefix": "Artist ·",
       "copyright": "Somasekaram Kasvitha. All Rights Reserved.",
-      "credit-prefix": "Designed & Developed by"
+      "credit-prefix": "Designed & Developed by",
+      "nav-skills": "Skills",
+      "nav-awards-exhibitions": "Awards & Exhibitions"
     },
     "collections": {
       "education": [
@@ -1677,7 +1693,7 @@
           "values": {
             "f0": "2021 - 2022",
             "f1": "Temporary Instructor · 1 year 3 months",
-            "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Delivered course lectures and studio guidance to undergraduate visual arts students."
+            "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Taught studio lessons and guided undergraduate visual arts students."
           }
         },
         {
@@ -1709,7 +1725,7 @@
           "values": {
             "f0": "2012 - 2013",
             "f1": "School Scout Group Member",
-            "f2": "Participated in numerous camps and group leadership activities."
+            "f2": "Took part in scout camps, group activities and leadership activities."
           }
         }
       ],
@@ -1720,7 +1736,7 @@
             "f0": "2022 - 2024",
             "f1": "A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka",
             "f2": "Kurukshetra University, Kurukshetra, Haryana, India",
-            "f3": "An MFA research book documenting the life, technique and legacy of Easwararajah Kularaj, tracing how Sri Lankan traditional painting has been carried forward through a single practitioner's body of work.",
+            "f3": "An MFA research book about the life, techniques and work of Easwararajah Kularaj, a traditional painter from Sri Lanka.",
             "f4": "Somasekaram-Kasvitha-CV.pdf",
             "f5": "Request Copy"
           }
@@ -1731,7 +1747,7 @@
             "f0": "2019 - 2020",
             "f1": "A Research on the Art Growth in Pottery and the Change of Its Designs",
             "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka",
-            "f3": "A BFA research study on the evolution of pottery as an art form in Sri Lanka and the shifting design vocabulary of its surfaces, forms and ornamentation over time.",
+            "f3": "A BFA research study on the development of pottery in Sri Lanka and changes in its forms, surface designs and decoration.",
             "f4": "Somasekaram-Kasvitha-CV.pdf",
             "f5": "Request Copy"
           }
@@ -1778,7 +1794,7 @@
         {
           "template": 0,
           "values": {
-            "f0": "Awards & Honors",
+            "f0": "Awards and honours",
             "count": "7",
             "suffix": ""
           }
@@ -1794,7 +1810,7 @@
         {
           "template": 2,
           "values": {
-            "f0": "Research Books",
+            "f0": "Research books",
             "count": "2",
             "suffix": ""
           }
@@ -1818,36 +1834,36 @@
       ],
       "skills": [
         {
-          "title": "Painting & Drawing",
-          "description": "Oil, watercolour and mixed media across figure, landscape and traditional subjects."
+          "title": "Painting and drawing",
+          "description": "Working in oil, watercolour and mixed media, including portraits, landscapes and traditional subjects."
         },
         {
-          "title": "Creativity & Innovation",
-          "description": "Developing original visual concepts and translating them into finished works."
+          "title": "Creative development",
+          "description": "Developing original ideas and turning them into finished artworks."
         },
         {
-          "title": "Course Lectures",
-          "description": "Delivering structured studio lectures and critique to undergraduate art students."
+          "title": "Art teaching",
+          "description": "Teaching studio lessons and giving feedback to undergraduate art students."
         },
         {
-          "title": "Leadership & Group Activity",
-          "description": "Leading workshops, group projects and community art initiatives."
+          "title": "Workshop leadership",
+          "description": "Leading art workshops, group projects and community activities."
         },
         {
-          "title": "Visual Communication",
-          "description": "Composing images that carry meaning clearly across cultures and audiences."
+          "title": "Visual communication",
+          "description": "Using images to communicate ideas clearly to different audiences."
         },
         {
-          "title": "Art & Design",
-          "description": "Applied design thinking across print, layout and visual identity."
+          "title": "Art and design",
+          "description": "Applying design skills to print, layouts and visual identity."
         },
         {
-          "title": "Graphic Design",
-          "description": "NVQ Level 4 certified computer graphic designer."
+          "title": "Graphic design",
+          "description": "NVQ Level 4 training in computer graphic design."
         },
         {
-          "title": "Time Management",
-          "description": "Delivering exhibition-ready bodies of work to deadline."
+          "title": "Time management",
+          "description": "Preparing and completing artwork for exhibition deadlines."
         }
       ],
       "awards": [
@@ -1992,5 +2008,425 @@
       "privacyTitle": "Privacy",
       "privacyText": "This portfolio does not use analytics or store contact form messages. The contact form opens the visitor's email app. Google Fonts and Supabase may receive connection information when the site loads."
     }
-  }
+  },
+  "copyUpdates": [
+    {
+      "path": [
+        "fields",
+        "field16"
+      ],
+      "from": "Painter · Sri Lanka → India → Nepal",
+      "to": "Painter and art educator | Sri Lanka"
+    },
+    {
+      "path": [
+        "fields",
+        "field19"
+      ],
+      "from": "An award-winning painter from Ampara, Sri Lanka, holding a First Class Master of Fine Arts in Painting from Kurukshetra University, India. My practice moves between traditional South Asian idioms and contemporary painting, and has been shown in exhibitions and workshops across Sri Lanka, India and Nepal.",
+      "to": "I am an award-winning painter and art educator from Ampara, Sri Lanka. My work brings together traditional South Asian art and contemporary painting. I hold an MFA in Painting from Kurukshetra University, India, and have exhibited in Sri Lanka, India and Nepal."
+    },
+    {
+      "path": [
+        "fields",
+        "field25"
+      ],
+      "from": "Somasekaram Kasvitha - Logo",
+      "to": "Portrait of Somasekaram Kasvitha"
+    },
+    {
+      "path": [
+        "fields",
+        "field34"
+      ],
+      "from": "A practice shaped by two traditions",
+      "to": "About the artist"
+    },
+    {
+      "path": [
+        "fields",
+        "field35"
+      ],
+      "from": "Career Objective",
+      "to": "My art practice"
+    },
+    {
+      "path": [
+        "fields",
+        "field36"
+      ],
+      "from": "To utilise my skills and abilities in a relevant profession at the highest standard, and to achieve professional satisfaction by meeting higher responsibilities and involving myself in competent work areas within a challenging environment - contributing positively to the organisations I work with.",
+      "to": "I work mainly in painting and drawing, exploring traditional South Asian art through contemporary painting. My practice draws on my training, research and experience of exhibiting across Sri Lanka, India and Nepal."
+    },
+    {
+      "path": [
+        "fields",
+        "field37"
+      ],
+      "from": "Professional Summary",
+      "to": "Education and teaching"
+    },
+    {
+      "path": [
+        "fields",
+        "field38"
+      ],
+      "from": "I completed a Bachelor of Fine Arts in Visual & Technological Arts at the Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka, graduating with First Class honours, before earning a First Class Master of Fine Arts in Painting from Kurukshetra University, Haryana, India, under a Maulana Azad Scholarship from the Government of India. Alongside studio practice I have taught as a Temporary Instructor, led workshops for children and youth, and completed two research books on Sri Lankan traditional painting and pottery.",
+      "to": "I hold a First Class BFA from Eastern University, Sri Lanka, and a First Class MFA in Painting from Kurukshetra University, India. A Maulana Azad Scholarship supported my postgraduate studies. I have taught undergraduate art students, led workshops for children and young people, and completed two research books on traditional painting and pottery."
+    },
+    {
+      "path": [
+        "fields",
+        "field39"
+      ],
+      "from": "Personal Introduction",
+      "to": "My background"
+    },
+    {
+      "path": [
+        "fields",
+        "field40"
+      ],
+      "from": "Born in 1994 and raised in Central Camp, Ampara, I work primarily in painting and drawing, with formal training in graphic design. My exhibitions have taken me from Batticaloa to Chandigarh, Kurukshetra, Uttar Pradesh, Himachal Pradesh, Kolkata and Kathmandu - each place adding something to how I look at colour, surface and figure.",
+      "to": "I was born in 1994 and grew up in Central Camp, Ampara. Alongside painting and drawing, I trained in graphic design. Exhibitions in Sri Lanka, India and Nepal have helped shape my approach to colour, surface and the human figure."
+    },
+    {
+      "path": [
+        "fields",
+        "field52"
+      ],
+      "from": "Academic journey",
+      "to": "Education and training"
+    },
+    {
+      "path": [
+        "fields",
+        "field53"
+      ],
+      "from": "From Ranamadu Hindu Maha Vidyalayam in Ampara to a First Class MFA in Painting in Haryana, India.",
+      "to": "Formal studies in fine art, painting and graphic design, including First Class BFA and MFA degrees."
+    },
+    {
+      "path": [
+        "fields",
+        "field70"
+      ],
+      "from": "What I bring to the studio",
+      "to": "Art and teaching skills"
+    },
+    {
+      "path": [
+        "fields",
+        "field71"
+      ],
+      "from": "Awards & Honors",
+      "to": "Awards and honours"
+    },
+    {
+      "path": [
+        "fields",
+        "field72"
+      ],
+      "from": "Recognition",
+      "to": "Awards and recognition"
+    },
+    {
+      "path": [
+        "fields",
+        "field73"
+      ],
+      "from": "Seven awards, honours and scholarships received between 2022 and 2024 in Sri Lanka and India.",
+      "to": "Awards, honours and scholarships received in Sri Lanka and India between 2022 and 2024."
+    },
+    {
+      "path": [
+        "fields",
+        "field74"
+      ],
+      "from": "Exhibitions & Workshops",
+      "to": "Exhibitions and workshops"
+    },
+    {
+      "path": [
+        "fields",
+        "field75"
+      ],
+      "from": "Where the work has travelled",
+      "to": "Exhibitions and workshops"
+    },
+    {
+      "path": [
+        "fields",
+        "field76"
+      ],
+      "from": "No exhibitions in this region.",
+      "to": "No exhibitions listed for this country."
+    },
+    {
+      "path": [
+        "fields",
+        "field78"
+      ],
+      "from": "Selected artworks",
+      "to": "Paintings and drawings"
+    },
+    {
+      "path": [
+        "fields",
+        "field83"
+      ],
+      "from": "Written work",
+      "to": "Art research"
+    },
+    {
+      "path": [
+        "fields",
+        "field97"
+      ],
+      "from": "Teaching & community",
+      "to": "Teaching and community work"
+    },
+    {
+      "path": [
+        "fields",
+        "field114"
+      ],
+      "from": "Let's work together",
+      "to": "Get in touch"
+    },
+    {
+      "path": [
+        "fields",
+        "field115"
+      ],
+      "from": "Commissions, exhibitions, teaching invitations and collaborations are all welcome.",
+      "to": "Contact me about painting commissions, exhibitions, teaching opportunities or collaborations."
+    },
+    {
+      "path": [
+        "collections",
+        "experience",
+        0,
+        "values",
+        "f2"
+      ],
+      "from": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Delivered course lectures and studio guidance to undergraduate visual arts students.",
+      "to": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka. Taught studio lessons and guided undergraduate visual arts students."
+    },
+    {
+      "path": [
+        "collections",
+        "experience",
+        4,
+        "values",
+        "f2"
+      ],
+      "from": "Participated in numerous camps and group leadership activities.",
+      "to": "Took part in scout camps, group activities and leadership activities."
+    },
+    {
+      "path": [
+        "collections",
+        "research",
+        0,
+        "values",
+        "f3"
+      ],
+      "from": "An MFA research book documenting the life, technique and legacy of Easwararajah Kularaj, tracing how Sri Lankan traditional painting has been carried forward through a single practitioner's body of work.",
+      "to": "An MFA research book about the life, techniques and work of Easwararajah Kularaj, a traditional painter from Sri Lanka."
+    },
+    {
+      "path": [
+        "collections",
+        "research",
+        1,
+        "values",
+        "f3"
+      ],
+      "from": "A BFA research study on the evolution of pottery as an art form in Sri Lanka and the shifting design vocabulary of its surfaces, forms and ornamentation over time.",
+      "to": "A BFA research study on the development of pottery in Sri Lanka and changes in its forms, surface designs and decoration."
+    },
+    {
+      "path": [
+        "collections",
+        "stats",
+        0,
+        "values",
+        "f0"
+      ],
+      "from": "Awards & Honors",
+      "to": "Awards and honours"
+    },
+    {
+      "path": [
+        "collections",
+        "stats",
+        2,
+        "values",
+        "f0"
+      ],
+      "from": "Research Books",
+      "to": "Research books"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        0,
+        "title"
+      ],
+      "from": "Painting & Drawing",
+      "to": "Painting and drawing"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        0,
+        "description"
+      ],
+      "from": "Oil, watercolour and mixed media across figure, landscape and traditional subjects.",
+      "to": "Working in oil, watercolour and mixed media, including portraits, landscapes and traditional subjects."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        1,
+        "title"
+      ],
+      "from": "Creativity & Innovation",
+      "to": "Creative development"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        1,
+        "description"
+      ],
+      "from": "Developing original visual concepts and translating them into finished works.",
+      "to": "Developing original ideas and turning them into finished artworks."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        2,
+        "title"
+      ],
+      "from": "Course Lectures",
+      "to": "Art teaching"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        2,
+        "description"
+      ],
+      "from": "Delivering structured studio lectures and critique to undergraduate art students.",
+      "to": "Teaching studio lessons and giving feedback to undergraduate art students."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        3,
+        "title"
+      ],
+      "from": "Leadership & Group Activity",
+      "to": "Workshop leadership"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        3,
+        "description"
+      ],
+      "from": "Leading workshops, group projects and community art initiatives.",
+      "to": "Leading art workshops, group projects and community activities."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        4,
+        "title"
+      ],
+      "from": "Visual Communication",
+      "to": "Visual communication"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        4,
+        "description"
+      ],
+      "from": "Composing images that carry meaning clearly across cultures and audiences.",
+      "to": "Using images to communicate ideas clearly to different audiences."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        5,
+        "title"
+      ],
+      "from": "Art & Design",
+      "to": "Art and design"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        5,
+        "description"
+      ],
+      "from": "Applied design thinking across print, layout and visual identity.",
+      "to": "Applying design skills to print, layouts and visual identity."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        6,
+        "title"
+      ],
+      "from": "Graphic Design",
+      "to": "Graphic design"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        6,
+        "description"
+      ],
+      "from": "NVQ Level 4 certified computer graphic designer.",
+      "to": "NVQ Level 4 training in computer graphic design."
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        7,
+        "title"
+      ],
+      "from": "Time Management",
+      "to": "Time management"
+    },
+    {
+      "path": [
+        "collections",
+        "skills",
+        7,
+        "description"
+      ],
+      "from": "Delivering exhibition-ready bodies of work to deadline.",
+      "to": "Preparing and completing artwork for exhibition deadlines."
+    }
+  ]
 }

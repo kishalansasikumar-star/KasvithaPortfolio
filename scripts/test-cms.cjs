@@ -58,6 +58,7 @@ function create(html, options = {}) {
     storage: { from() { return { upload: async (path, body) => { state.uploads.push(path); state.uploadedBodies.push(body); return { error: state.failPreview && path.startsWith('images/') ? { message: 'Simulated preview failure' } : null }; }, remove: async paths => { state.removed.push(...paths); return { error: null }; }, list: async () => ({ data: [] }), getPublicUrl: path => ({ data: { publicUrl: 'https://example.supabase.co/storage/v1/object/public/portfolio-media/' + path } }) }; } }
   };
   window.supabase = { createClient: () => client };
+  state.errors = [];
   const context = vm.createContext({ window, document, location, URL, console, AbortController, TextDecoder,
     setTimeout: fn => { callbacks.push(fn); return callbacks.length; }, clearTimeout: () => {},
     fetch: async url => ({ ok: true, json: async () => String(url).includes('/rest/') ? (options.remoteFailure ? (() => { throw new Error('offline'); })() : options.content ? [{ content: clone(options.content) }] : []) : clone(defaults) }),
@@ -67,6 +68,7 @@ function create(html, options = {}) {
     IntersectionObserver: class { constructor(callback) { this.callback = callback; } observe() {} unobserve() {} },
     ResizeObserver: class { observe() {} }
   });
+  context.console = { ...console, error: (...args) => state.errors.push(args.map(String).join(' ')) };
   function run(file) { vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file }); }
   run('assets/cms-public.js');
   const createElement = document.createElement.bind(document);
@@ -86,9 +88,22 @@ function input(env, selector, value) {
   element.dispatchEvent(new env.window.Event('input', { bubbles: true }));
 }
 (async () => {
-  const env = create(fs.readFileSync('index.html', 'utf8'));
+  const env = create(fs.readFileSync('scripts/site-template.html', 'utf8'));
   check('Bundled content validates', () => env.window.KasvithaCMS.validate(defaults.content, defaults));
   check('Legacy gallery is empty', () => assert.equal(defaults.content.collections.artworks.length, 0));
+  check('Original published copy upgrades while custom content stays intact', () => {
+    const original = clone(defaults.content);
+    delete original.fields['nav-skills'];
+    original.fields.field34 = 'A practice shaped by two traditions';
+    original.fields.field19 = 'My own introduction';
+    original.collections.artworks = [];
+    const upgraded = env.window.KasvithaCMS.validate(original, defaults);
+    assert.equal(upgraded.fields.field34, 'About the artist');
+    assert.equal(upgraded.fields.field19, 'My own introduction');
+    assert.equal(upgraded.fields['nav-skills'], 'Skills');
+    assert.equal(original.fields.field34, 'A practice shaped by two traditions');
+    assert.equal(upgraded.collections.artworks.length, 0);
+  });
   for (const value of ['javascript:alert(1)', 'data:text/html,test', '//evil.example/image', 'https://example.com/white space', 'file:///C:/test'])
     check('Reject unsafe URL ' + value.split(':')[0], () => assert.equal(env.window.KasvithaCMS.safeURL(value, true), false));
   check('Allow local and HTTPS image URLs', () => { assert.equal(env.window.KasvithaCMS.safeURL('/img/logo-sm.webp', true), true); assert.equal(env.window.KasvithaCMS.safeURL('https://example.com/art.webp', true), true); });
@@ -103,7 +118,7 @@ function input(env, selector, value) {
   const heading = defaults.schema.fields.find(f => f.group === 'about' && f.label === 'Section heading');
   published.fields[heading.key] = '<img src=x onerror=alert(1)> A new chapter';
   published.collections.education = [];
-  const publicEnv = create(fs.readFileSync('index.html', 'utf8'), { content: published });
+  const publicEnv = create(fs.readFileSync('scripts/site-template.html', 'utf8'), { content: published });
   await publicEnv.window.KasvithaCMS.load();
   check('Retired CMS URL cannot overwrite deployed canonical or social URLs', () => {
     const url = 'https://kasvitha-artist.vercel.app/';
@@ -140,8 +155,8 @@ function input(env, selector, value) {
   click(admin.document, 'Publish changes ↗'); await tick(); await tick();
   check('First publish inserts content with new artwork', () => { assert.equal(admin.state.published, 1); assert.equal(admin.state.db().content.collections.artworks[0].t, 'New coastal study'); });
   check('Published artwork keeps original and preview URLs', () => { const artwork = admin.state.db().content.collections.artworks[0]; assert.match(artwork.originalSrc, /\/originals\/.+\.jpg$/); assert.match(artwork.src, /\/images\/.+\.webp$/); });
-  const viewer = create(fs.readFileSync('index.html', 'utf8'), { content: admin.state.db().content });
-  const publicInline = [...fs.readFileSync('index.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+  const viewer = create(fs.readFileSync('scripts/site-template.html', 'utf8'), { content: admin.state.db().content });
+  const publicInline = fs.readFileSync('assets/site.js', 'utf8');
   vm.runInContext(publicInline, viewer.context); await tick(); await tick();
   check('Public gallery uses the optimised preview', () => assert.match(viewer.document.querySelector('.art img').getAttribute('src'), /\/images\/.+\.webp$/));
   viewer.document.querySelector('.art').click();
@@ -150,7 +165,7 @@ function input(env, selector, value) {
   viewer.document.querySelector('#lbFig img').dispatchEvent(new viewer.window.Event('error'));
   check('Original load failure falls back to preview with a clear message', () => { assert.match(viewer.document.querySelector('#lbFig img').getAttribute('src'), /\/images\/.+\.webp$/); assert.match(viewer.document.querySelector('#lbFig a').textContent, /Original unavailable/); });
   const legacyContent = clone(admin.state.db().content); delete legacyContent.collections.artworks[0].originalSrc; delete legacyContent.collections.artworks[0].images;
-  const legacyViewer = create(fs.readFileSync('index.html', 'utf8'), { content: legacyContent }); vm.runInContext(publicInline, legacyViewer.context); await tick(); await tick(); legacyViewer.document.querySelector('.art').click();
+  const legacyViewer = create(fs.readFileSync('scripts/site-template.html', 'utf8'), { content: legacyContent }); vm.runInContext(publicInline, legacyViewer.context); await tick(); await tick(); legacyViewer.document.querySelector('.art').click();
   check('Older artworks without originals still open correctly', () => assert.match(legacyViewer.document.querySelector('#lbFig img').getAttribute('src'), /\/images\/.+\.webp$/));
   const invalidOriginal = clone(admin.state.db().content); invalidOriginal.collections.artworks[0].originalSrc = 'javascript:alert(1)';
   check('Reject unsafe original image URLs', () => assert.throws(() => admin.window.KasvithaCMS.validate(invalidOriginal, defaults), /Invalid original/));
@@ -165,7 +180,7 @@ function input(env, selector, value) {
   check('Custom categories are persisted with the portfolio', () => { assert.equal(categoryAdmin.state.db().content.settings.artworkCategories[0].label, 'Sculpture'); assert.equal(categoryAdmin.state.db().content.collections.artworks[0].c, 'sculpture'); });
   click(categoryAdmin.document, 'Done editing ✓'); click(categoryAdmin.document, 'Edit ↗');
   check('Saved category remains in subsequent artwork editors', () => assert.ok(categoryAdmin.document.querySelector('[data-field="c"] option[value="sculpture"]')));
-  const customViewer = create(fs.readFileSync('index.html', 'utf8'), { content: categoryAdmin.state.db().content }); vm.runInContext(publicInline, customViewer.context); await tick(); await tick();
+  const customViewer = create(fs.readFileSync('scripts/site-template.html', 'utf8'), { content: categoryAdmin.state.db().content }); vm.runInContext(publicInline, customViewer.context); await tick(); await tick();
   check('Published category appears as a public gallery filter', () => assert.equal(customViewer.document.querySelector('[data-gfilter="sculpture"]').textContent, 'Sculpture'));
   customViewer.document.querySelector('[data-gfilter="oil"]').click();
   check('Existing category filter hides custom-category artwork', () => assert.equal(customViewer.document.querySelector('.art').style.display, 'none'));
@@ -196,7 +211,7 @@ function input(env, selector, value) {
   click(batch.document,'Set as cover');
   click(batch.document,'Publish changes ↗'); await tick(); await tick();
   check('Choosing a cover updates the gallery and original together', () => { const artwork=batch.state.db().content.collections.artworks[0]; assert.equal(artwork.images.length,10); assert.equal(artwork.src,artwork.images[0].src); assert.equal(artwork.originalSrc,artwork.images[0].originalSrc); assert.equal(artwork.originalName,'Second-art.png'); });
-  const anglesViewer=create(fs.readFileSync('index.html','utf8'),{content:batch.state.db().content}); vm.runInContext(publicInline,anglesViewer.context); await tick(); await tick();
+  const anglesViewer=create(fs.readFileSync('scripts/site-template.html','utf8'),{content:batch.state.db().content}); vm.runInContext(publicInline,anglesViewer.context); await tick(); await tick();
   check('Gallery shows a single card for a painting with ten photos',()=>assert.equal(anglesViewer.document.querySelectorAll('.art').length,1));
   anglesViewer.document.querySelector('.art').click();
   check('Painting viewer shows all angle thumbnails',()=>{assert.equal(anglesViewer.document.querySelectorAll('.lb-photos button').length,10);assert.match(anglesViewer.document.querySelector('.lb-main-image').src,/\.png$/);});
@@ -248,7 +263,41 @@ function input(env, selector, value) {
   check('Email-change failures remain visible and allow retry',()=>{assert.match(admin.document.querySelector('#email-change-status').textContent,/Email delivery temporarily unavailable/);assert.equal(admin.document.querySelector('#change-email-form button[type="submit"]').disabled,false);});
   const denied = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'), { member: false }); denied.run('kasvithaadmin/admin.js'); await tick(); await tick();
   check('Unlisted account cannot open admin workspace', () => { assert.equal(denied.document.querySelector('#studio').hidden, true); assert.match(denied.document.querySelector('#login-error').textContent, /no admin access/); });
-  const inline = [...fs.readFileSync('index.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+  const pageContent = clone(defaults.content);
+  pageContent.collections.artworks = Array.from({length: 8}, (_, i) => ({ t: 'Painting '+i, c:'oil', cat:'Oil Painting', y:'2026', m:'Oil', s:'', src:'img/logo-lg.webp', h:400 }));
+  const pageFiles = ['index.html', 'gallery/index.html', 'about/index.html', 'awards-exhibitions/index.html', 'research/index.html', 'contact/index.html'];
+  const canonicals = new Set();
+  for (const file of pageFiles) {
+    const page = create(fs.readFileSync(file, 'utf8'), {content: pageContent});
+    page.run('assets/site.js'); await tick(); await tick();
+    check('Page initialises with correct metadata and working local assets: '+file, () => {
+      assert.deepEqual(page.state.errors, []);
+      assert.equal(page.document.querySelectorAll('h1').length, 1);
+      const canonical = page.document.querySelector('link[rel="canonical"]').getAttribute('href');
+      assert.equal(canonicals.has(canonical), false); canonicals.add(canonical);
+      assert.equal(JSON.parse(page.document.querySelector('script[type="application/ld+json"]').textContent).url, canonical);
+      assert.ok(page.document.querySelector('.brand img').getAttribute('src').startsWith('/img/'));
+      assert.equal(page.document.querySelectorAll('#menu a[aria-current="page"]').length, 1);
+    });
+    if (file === 'index.html') check('Home stays concise with six featured paintings and three awards', () => {
+      assert.equal(page.document.querySelectorAll('.art').length, 6);
+      assert.equal(page.document.querySelectorAll('#awardGrid article').length, 3);
+      assert.equal(page.document.querySelector('#education'), null);
+      assert.equal(page.document.querySelector('#cform'), null);
+      assert.equal(page.document.querySelector('[data-cms-href="field128"]').getAttribute('href'), 'https://wa.me/94752424419');
+    });
+    if (file === 'gallery/index.html') check('Gallery retains all paintings and uses root-relative local images', () => {
+      assert.equal(page.document.querySelectorAll('.art').length, 8);
+      assert.equal(page.document.querySelector('.art img').getAttribute('src'), '/img/logo-lg.webp');
+      page.document.querySelector('.art').click();
+      assert.equal(page.document.querySelector('#lbFig img').getAttribute('src'), '/img/logo-lg.webp');
+    });
+    if (file === 'contact/index.html') check('Dedicated contact page validates empty submissions', () => {
+      page.document.querySelector('#cform').dispatchEvent(new page.window.Event('submit', {cancelable:true}));
+      assert.equal(page.document.querySelector('#fname').getAttribute('aria-invalid'), 'true');
+    });
+  }
+  const inline = [...fs.readFileSync('scripts/site-template.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
   new vm.Script(inline);
   check('Public inline script compiles', () => {});
   console.log('\n' + passed + ' checks passed. Supabase responses were mocked; no live database was changed.');
