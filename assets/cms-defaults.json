@@ -996,7 +996,7 @@
       },
       {
         "key": "canonical",
-        "label": "Public website URL",
+        "label": "Public website URL (also update deployment files)",
         "type": "url"
       },
       {
@@ -1985,9 +1985,9 @@
     },
     "settings": {
       "title": "Somasekaram Kasvitha - Artist & Painter | MFA Portfolio",
-      "description": "Portfolio of Somasekaram Kasvitha, Sri Lankan artist and painter with an MFA from Kurukshetra University. Award-winning works exhibited across Sri Lanka, India and Nepal.",
+      "description": "Explore paintings by Somasekaram Kasvitha, a Sri Lankan artist and MFA graduate, with award-winning work exhibited in Sri Lanka, India and Nepal.",
       "email": "kasvitha1994@gmail.com",
-      "canonical": "https://kasvitha-artist.netlify.app/",
+      "canonical": "https://kasvitha-artist.vercel.app/",
       "roles": "Painter\nMFA in Painting\nArt Educator\nResearcher",
       "privacyTitle": "Privacy",
       "privacyText": "This portfolio does not use analytics or store contact form messages. The contact form opens the visitor's email app. Google Fonts and Supabase may receive connection information when the site loads."

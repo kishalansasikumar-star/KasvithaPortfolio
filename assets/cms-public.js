@@ -66,17 +66,18 @@
       document.querySelector(selector)?.setAttribute('content', content.settings.description);
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
       document.querySelector(selector)?.setAttribute('content', content.settings.title);
-    if (safeURL(content.settings.canonical, true)) {
-      document.querySelector('link[rel="canonical"]')?.setAttribute('href', content.settings.canonical);
-      document.querySelector('meta[property="og:url"]')?.setAttribute('content', content.settings.canonical);
-      document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', content.settings.canonical);
-    }
+    // The deployed HTML owns the canonical URL. Older database settings must
+    // never switch crawlers back to the retired Netlify website after rendering.
+    const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || content.settings.canonical;
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', canonical);
     // Avoid publishing stale personal details in structured data after editing the page.
     const structured = document.querySelector('script[type="application/ld+json"]');
     if (structured) structured.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Person',
       name: document.querySelector('.brand-txt strong')?.textContent || 'Somasekaram Kasvitha',
-      jobTitle: 'Artist and Painter', url: content.settings.canonical, email: content.settings.email
+      jobTitle: 'Artist and Painter', url: canonical, email: content.settings.email,
+      image: document.querySelector('meta[property="og:image"]')?.getAttribute('content')
     });
   }
   function validate(content, defaults) {

@@ -65,6 +65,10 @@ The Supabase JavaScript SDK is pinned to 2.89.0 and loaded from jsDelivr. Google
 
 ## Verification
 
+Production URL: https://kasvitha-artist.vercel.app/. The HTML canonical is authoritative, so previously published CMS settings cannot restore the retired Netlify URL. When changing domains, update the HTML canonical, social metadata, robots.txt, sitemap.xml and bundled defaults together; also update the CMS website URL on its next publication. Existing published artwork content does not need to be replaced or reimported.
+
+After deploying these files to Vercel, verify the HTTPS URL-prefix property in Google Search Console using the ownership meta tag in index.html. Submit https://kasvitha-artist.vercel.app/sitemap.xml and use URL Inspection to request indexing of the homepage. Adding the tag alone does not complete verification. Search ranking and indexing are controlled by Google and are not guaranteed. If access to the old Netlify site is recovered, configure a permanent redirect there to the new site.
+
 JavaScript syntax, content validation and simulated editing/publishing flows can be checked locally. Live login, database policies, storage uploads and publishing require the SQL setup and admin user. A local preview alone does not verify those live operations.
 
 Official references: [password authentication](https://supabase.com/docs/reference/javascript/auth-signinwithpassword), [API keys and RLS](https://supabase.com/docs/guides/getting-started/api-keys).

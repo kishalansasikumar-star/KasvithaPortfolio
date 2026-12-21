@@ -99,11 +99,27 @@ function input(env, selector, value) {
   await env.window.KasvithaCMS.load();
   check('Fallback preserves static collection entries', () => { assert.equal(env.document.querySelectorAll('#education .tl-item').length, 5); assert.equal(env.document.querySelectorAll('[data-cms-collection="stats"] [data-count]').length, 5); });
   const published = clone(defaults.content);
+  published.settings.canonical = 'https://retired-site.example/';
   const heading = defaults.schema.fields.find(f => f.group === 'about' && f.label === 'Section heading');
   published.fields[heading.key] = '<img src=x onerror=alert(1)> A new chapter';
   published.collections.education = [];
   const publicEnv = create(fs.readFileSync('index.html', 'utf8'), { content: published });
   await publicEnv.window.KasvithaCMS.load();
+  check('Retired CMS URL cannot overwrite deployed canonical or social URLs', () => {
+    const url = 'https://kasvitha-artist.vercel.app/';
+    assert.equal(publicEnv.document.querySelector('link[rel="canonical"]').getAttribute('href'), url);
+    assert.equal(publicEnv.document.querySelector('meta[property="og:url"]').getAttribute('content'), url);
+    assert.equal(publicEnv.document.querySelector('meta[name="twitter:url"]').getAttribute('content'), url);
+    assert.equal(JSON.parse(publicEnv.document.querySelector('script[type="application/ld+json"]').textContent).url, url);
+  });
+  check('Google ownership tag and crawl discovery use the new deployment', () => {
+    assert.equal(publicEnv.document.querySelector('meta[name="google-site-verification"]').getAttribute('content'), '8KL8g2GW9HXrTJ-vDr323bvlnKLycUfMriDChCBifl8');
+    assert.ok(fs.readFileSync('robots.txt', 'utf8').includes('https://kasvitha-artist.vercel.app/sitemap.xml'));
+    assert.ok(fs.readFileSync('sitemap.xml', 'utf8').includes('<loc>https://kasvitha-artist.vercel.app/</loc>'));
+    const image = new URL(publicEnv.document.querySelector('meta[property="og:image"]').getAttribute('content'));
+    assert.equal(image.origin, 'https://kasvitha-artist.vercel.app');
+    assert.ok(fs.existsSync('.' + image.pathname));
+  });
   check('Published text is inserted as text, without HTML execution', () => { const el = publicEnv.document.querySelector('[data-cms-text="' + heading.key + '"]'); assert.equal(el.textContent, published.fields[heading.key]); assert.equal(el.querySelector('img'), null); });
   check('Published collection deletions reach public site', () => assert.equal(publicEnv.document.querySelectorAll('#education .tl-item').length, 0));
   const admin = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'));
