@@ -265,7 +265,7 @@ function input(env, selector, value) {
   check('Unlisted account cannot open admin workspace', () => { assert.equal(denied.document.querySelector('#studio').hidden, true); assert.match(denied.document.querySelector('#login-error').textContent, /no admin access/); });
   const pageContent = clone(defaults.content);
   pageContent.collections.artworks = Array.from({length: 8}, (_, i) => ({ t: 'Painting '+i, c:'oil', cat:'Oil Painting', y:'2026', m:'Oil', s:'', src:'img/logo-lg.webp', h:400 }));
-  const pageFiles = ['index.html', 'gallery/index.html', 'about/index.html', 'awards-exhibitions/index.html', 'research/index.html', 'contact/index.html'];
+  const pageFiles = ['index.html', 'gallery/index.html', 'about/index.html', 'education-experience/index.html', 'awards-exhibitions/index.html', 'research/index.html', 'contact/index.html'];
   const canonicals = new Set();
   for (const file of pageFiles) {
     const page = create(fs.readFileSync(file, 'utf8'), {content: pageContent});
@@ -283,7 +283,11 @@ function input(env, selector, value) {
       assert.equal(page.document.querySelectorAll('.art').length, 6);
       assert.equal(page.document.querySelectorAll('#awardGrid article').length, 3);
       assert.equal(page.document.querySelector('#education'), null);
-      assert.equal(page.document.querySelector('#cform'), null);
+      assert.ok(page.document.querySelector('#contact #cform'));
+      assert.ok(page.document.querySelector('#contact [data-cms-href="field123"]'));
+      assert.ok(page.document.querySelector('#about-preview .home-about-copy'));
+      assert.ok(page.document.querySelector('#about-preview .home-about-image img'));
+      assert.equal(page.document.querySelector('#about-preview .section-actions a').getAttribute('href'), '/about/');
       assert.equal(page.document.querySelector('[data-cms-href="field128"]').getAttribute('href'), 'https://wa.me/94752424419');
     });
     if (file === 'gallery/index.html') check('Gallery retains all paintings and uses root-relative local images', () => {
@@ -296,6 +300,25 @@ function input(env, selector, value) {
       page.document.querySelector('#cform').dispatchEvent(new page.window.Event('submit', {cancelable:true}));
       assert.equal(page.document.querySelector('#fname').getAttribute('aria-invalid'), 'true');
     });
+    if (file === 'about/index.html') check('About keeps biography and links to the separate qualifications page', () => {
+      assert.ok(page.document.querySelector('#about .about-main'));
+      for (const id of ['education', 'experience', 'skills']) assert.equal(page.document.getElementById(id), null);
+      assert.equal(page.document.querySelector('#about .section-actions a').getAttribute('href'), '/education-experience/');
+    });
+    if (file === 'education-experience/index.html') check('Education and experience page contains all three full collections', () => {
+      assert.equal(page.document.querySelectorAll('#experience .tl-item').length, 5);
+      assert.equal(page.document.querySelectorAll('#education .tl-item').length, 5);
+      assert.equal(page.document.querySelectorAll('#skills article').length, 8);
+      assert.match(page.document.title, /^Education & Experience/);
+    });
+  }
+  for (const file of ['index.html', 'about/index.html']) {
+    const legacy = create(fs.readFileSync(file, 'utf8'));
+    legacy.context.location.hash = '#education';
+    let redirect;
+    legacy.window.location.replace = value => { redirect = value; };
+    legacy.run('assets/site.js'); await tick();
+    check('Old education anchor redirects to the moved section: '+file, () => assert.equal(redirect, '/education-experience/#education'));
   }
   const inline = [...fs.readFileSync('scripts/site-template.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
   new vm.Script(inline);

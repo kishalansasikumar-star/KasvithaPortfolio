@@ -103,14 +103,14 @@ ul{margin:0}
 ::selection{background:var(--gold);color:#050505}
 
 .shell{width:var(--shell);margin-inline:auto}
-.section{padding:clamp(40px,5vw,75px) 0;position:relative}
+.section{padding:clamp(26px,3.2vw,46px) 0;position:relative}
 .eyebrow{
   font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
   color:var(--gold);font-weight:500;font-family:Poppins,sans-serif;margin-bottom:14px;
 }
 .sec-title{font-size:clamp(2rem,4.4vw,3.3rem);letter-spacing:-.01em}
 .sec-lede{color:var(--muted);max-width:62ch;margin-top:14px;font-size:1rem}
-.sec-head{margin-bottom:clamp(36px,5vw,64px)}
+.sec-head{margin-bottom:clamp(20px,2.2vw,30px)}
 .rule{height:1px;width:76px;margin-top:22px;background:linear-gradient(90deg,var(--gold),transparent)}
 
 /* ============ Skip link ============ */
@@ -169,10 +169,10 @@ ul{margin:0}
   display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;
   font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;font-family:Poppins,sans-serif;
   padding:15px 28px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--white);
-  position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,color .3s;
+  position:relative;isolation:isolate;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,color .3s;
 }
 .btn span{position:relative;z-index:1}
-.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--gold),#b8912b);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,var(--gold),#b8912b);transform:translateY(101%);transition:transform .45s var(--ease)}
 .btn:hover{transform:translateY(-2px);border-color:var(--gold)}
 .btn:hover::before{transform:translateY(0)}
 .btn:hover{color:#050505}
@@ -318,7 +318,7 @@ ul{margin:0}
 .art:hover .meta,.art:focus-visible .meta{transform:none;opacity:1}
 .art .meta b{display:block;font-family:"Playfair Display",serif;color:var(--white);font-size:1.02rem}
 .art .meta small{color:var(--gold);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
-.empty{color:var(--muted);text-align:center;padding:40px 0}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
 .gal-note{margin-top:26px;font-size:.85rem;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
 
 /* Lightbox */
@@ -977,14 +977,14 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:60px 0 30px;background
         <h3>A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka</h3>
         <p class="uni">Kurukshetra University, Kurukshetra, Haryana, India</p>
         <p>An MFA research book about the life, techniques and work of Easwararajah Kularaj, a traditional painter from Sri Lanka.</p>
-        <a class="btn" href="Somasekaram-Kasvitha-CV.pdf" download><span>Request Copy</span></a>
+        <a class="btn" href="/contact/"><span>Request Copy</span></a>
       </article>
       <article class="glass res reveal">
         <span class="yr">2019 - 2020</span>
         <h3>A Research on the Art Growth in Pottery and the Change of Its Designs</h3>
         <p class="uni">Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka</p>
         <p>A BFA research study on the development of pottery in Sri Lanka and changes in its forms, surface designs and decoration.</p>
-        <a class="btn" href="Somasekaram-Kasvitha-CV.pdf" download><span>Request Copy</span></a>
+        <a class="btn" href="/contact/"><span>Request Copy</span></a>
       </article>
     </div>
   </div>

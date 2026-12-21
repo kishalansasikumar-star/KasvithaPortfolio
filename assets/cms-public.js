@@ -41,7 +41,10 @@
         const value = String(values[key] ?? '');
         if (kind === 'text') { el.textContent = value; if (value.includes('\n')) el.style.whiteSpace = 'pre-line'; }
         else if (kind === 'href' || kind === 'src') {
-          if (safeURL(value, kind === 'src')) el.setAttribute(kind, /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value) ? value : '/' + value);
+          if (safeURL(value, kind === 'src')) {
+            el.setAttribute(kind, /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value) ? value : '/' + value);
+            if (kind === 'href' && !/\.pdf(?:$|\?)/i.test(value)) el.removeAttribute('download');
+          }
         } else el.setAttribute(kind, value);
       });
     }
@@ -62,7 +65,7 @@
     const page = document.body.dataset.page;
     const isHome = !page || page === 'home';
     const artistName = document.querySelector('.brand-txt strong')?.textContent || 'Somasekaram Kasvitha';
-    const pageLabels = { gallery: 'Gallery', about: 'About the Artist', awards: 'Awards and Exhibitions', research: 'Art Research', contact: 'Contact' };
+    const pageLabels = { gallery: 'Gallery', about: 'About the Artist', education: 'Education & Experience', awards: 'Awards and Exhibitions', research: 'Art Research', contact: 'Contact' };
     document.title = isHome ? content.settings.title : pageLabels[page] + ' | ' + artistName;
     document.querySelector('#privacy-title').textContent = content.settings.privacyTitle || 'Privacy';
     document.querySelector('#privacy-copy').textContent = content.settings.privacyText || '';
@@ -99,6 +102,7 @@
     }
     if (content.fields['nav-skills'] === undefined) content.fields['nav-skills'] = defaults.content.fields['nav-skills'];
     if (content.fields['nav-awards-exhibitions'] === undefined) content.fields['nav-awards-exhibitions'] = defaults.content.fields['nav-awards-exhibitions'];
+    if (content.fields['nav-education-experience'] === undefined) content.fields['nav-education-experience'] = defaults.content.fields['nav-education-experience'];
     for (const field of defaults.schema.fields) {
       const value = content.fields[field.key];
       if (typeof value !== 'string') throw new Error('Missing field: ' + field.label);

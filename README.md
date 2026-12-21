@@ -1,7 +1,21 @@
 # Kasvitha Portfolio
 
 Static artist portfolio with a Supabase content management panel at `/kasvithaadmin`.
-No frontend build step is required. Deploy this directory to Netlify.
+The generated pages are ready to deploy to Vercel as a static site.
+
+## Public pages
+
+- `/`: short introduction, up to six featured artworks, an About preview, career highlights, up to three awards and contact links.
+- `/gallery/`: full gallery with category filters, search and original-quality image viewing.
+- `/about/`: biography, art practice and personal details.
+- `/education-experience/`: teaching experience, education, training and skills. Available through its own navigation link and the centred button below the biography.
+- `/awards-exhibitions/`: complete awards and exhibition history.
+- `/research/`: research details and links to request copies.
+- `/contact/`: contact information and the email-app enquiry form.
+
+All pages read the same published Supabase content, so admin edits appear wherever that content is used. Publishing content does not require rebuilding the pages. Do not reimport the initial seed over existing published content.
+
+For layout changes, edit `scripts/site-template.html` and `scripts/build-site.py`, then run `python scripts/build-site.py`. This generates all seven HTML pages, shared `assets/site.css` and `assets/site.js`, and the sitemap. Each page has a unique title, description, canonical URL and structured data. The Home SEO settings remain editable in the admin panel; detail-page metadata is maintained in the build script.
 
 ## One-time Supabase setup
 

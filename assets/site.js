@@ -6,6 +6,12 @@
   var esc = function(s){return String(s).replace(/[&<>"']/g,function(m){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});};
 
+  var legacyPages = { '#about':'/about/', '#education':'/education-experience/#education', '#skills':'/education-experience/#skills',
+    '#experience':'/education-experience/#experience', '#awards':'/awards-exhibitions/', '#exhibitions':'/awards-exhibitions/#exhibitions',
+    '#research':'/research/', '#contact':'/contact/' };
+  if((document.body.dataset.page === 'home' || (document.body.dataset.page === 'about' && ['#education','#skills','#experience'].includes(location.hash))) && legacyPages[location.hash]) {
+    window.location.replace(legacyPages[location.hash]); return;
+  }
   function assetURL(value){
     return /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value) ? value : '/' + value;
   }

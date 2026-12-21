@@ -742,6 +742,27 @@
         "label": "Awards and exhibitions link label",
         "type": "text",
         "kind": "text"
+      },
+      {
+        "key": "home-summary",
+        "group": "home",
+        "label": "Short Home introduction",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "home-role",
+        "group": "home",
+        "label": "Home role line",
+        "type": "text",
+        "kind": "text"
+      },
+      {
+        "key": "nav-education-experience",
+        "group": "navigation",
+        "label": "Education and experience link label",
+        "type": "text",
+        "kind": "text"
       }
     ],
     "collections": {
@@ -1642,7 +1663,10 @@
       "copyright": "Somasekaram Kasvitha. All Rights Reserved.",
       "credit-prefix": "Designed & Developed by",
       "nav-skills": "Skills",
-      "nav-awards-exhibitions": "Awards & Exhibitions"
+      "nav-awards-exhibitions": "Awards & Exhibitions",
+      "home-summary": "I am a painter and art educator from Ampara, Sri Lanka. My work brings traditional South Asian art into contemporary painting, with exhibitions across Sri Lanka, India and Nepal.",
+      "home-role": "Painting. Teaching. Research.",
+      "nav-education-experience": "Education & Experience"
     },
     "collections": {
       "education": [
@@ -1737,7 +1761,7 @@
             "f1": "A Research on Easwararajah Kularaj: A Traditional Painter of Sri Lanka",
             "f2": "Kurukshetra University, Kurukshetra, Haryana, India",
             "f3": "An MFA research book about the life, techniques and work of Easwararajah Kularaj, a traditional painter from Sri Lanka.",
-            "f4": "Somasekaram-Kasvitha-CV.pdf",
+            "f4": "/contact/",
             "f5": "Request Copy"
           }
         },
@@ -1748,7 +1772,7 @@
             "f1": "A Research on the Art Growth in Pottery and the Change of Its Designs",
             "f2": "Swami Vipulanandha Institute of Aesthetic Studies, Eastern University, Sri Lanka",
             "f3": "A BFA research study on the development of pottery in Sri Lanka and changes in its forms, surface designs and decoration.",
-            "f4": "Somasekaram-Kasvitha-CV.pdf",
+            "f4": "/contact/",
             "f5": "Request Copy"
           }
         }
@@ -2427,6 +2451,28 @@
       ],
       "from": "Delivering exhibition-ready bodies of work to deadline.",
       "to": "Preparing and completing artwork for exhibition deadlines."
+    },
+    {
+      "path": [
+        "collections",
+        "research",
+        0,
+        "values",
+        "f4"
+      ],
+      "from": "Somasekaram-Kasvitha-CV.pdf",
+      "to": "/contact/"
+    },
+    {
+      "path": [
+        "collections",
+        "research",
+        1,
+        "values",
+        "f4"
+      ],
+      "from": "Somasekaram-Kasvitha-CV.pdf",
+      "to": "/contact/"
     }
   ]
 }
