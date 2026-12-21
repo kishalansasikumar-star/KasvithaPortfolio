@@ -137,6 +137,28 @@ function input(env, selector, value) {
   });
   check('Published text is inserted as text, without HTML execution', () => { const el = publicEnv.document.querySelector('[data-cms-text="' + heading.key + '"]'); assert.equal(el.textContent, published.fields[heading.key]); assert.equal(el.querySelector('img'), null); });
   check('Published collection deletions reach public site', () => assert.equal(publicEnv.document.querySelectorAll('#education .tl-item').length, 0));
+  const olderPublication = clone(defaults.content);
+  delete olderPublication.fields['home-summary'];
+  delete olderPublication.fields['home-role'];
+  olderPublication.fields.field36 = 'My saved artist introduction';
+  olderPublication.fields.field40 = '';
+  olderPublication.collections.artworks = [{t:'Saved painting',c:'oil',cat:'Oil Painting',y:'2026',m:'Oil',s:'',src:'https://example.com/painting.webp',h:400}];
+  const upgradedPublication = env.window.KasvithaCMS.validate(olderPublication, defaults);
+  check('Missing new editor fields receive defaults without replacing published content', () => {
+    assert.equal(upgradedPublication.fields['home-summary'], defaults.content.fields['home-summary']);
+    assert.equal(upgradedPublication.fields['home-role'], defaults.content.fields['home-role']);
+    assert.equal(upgradedPublication.fields.field36, 'My saved artist introduction');
+    assert.equal(upgradedPublication.fields.field40, '');
+    assert.deepEqual(clone(upgradedPublication.collections.artworks), olderPublication.collections.artworks);
+    assert.equal(olderPublication.fields['home-summary'], undefined);
+  });
+  const olderAdmin = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'), {content:olderPublication});
+  olderAdmin.run('kasvithaadmin/admin.js'); await tick(); await tick();
+  check('Admin signs in with an older publication missing the Short Home introduction field', () => {
+    assert.equal(olderAdmin.document.querySelector('#studio').hidden, false);
+    assert.equal(olderAdmin.document.querySelector('#login-error').textContent, '');
+    assert.equal(olderAdmin.state.published, 0);
+  });
   const admin = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'));
   admin.run('kasvithaadmin/admin.js'); await tick(); await tick();
   check('Authorised admin opens overview', () => { assert.equal(admin.document.querySelector('#studio').hidden, false); assert.match(admin.document.querySelector('#editor').textContent, /Welcome to your studio/); });

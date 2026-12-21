@@ -100,9 +100,13 @@
       const key = update.path[update.path.length - 1];
       if (parent && parent[key] === update.from) parent[key] = update.to;
     }
-    if (content.fields['nav-skills'] === undefined) content.fields['nav-skills'] = defaults.content.fields['nav-skills'];
-    if (content.fields['nav-awards-exhibitions'] === undefined) content.fields['nav-awards-exhibitions'] = defaults.content.fields['nav-awards-exhibitions'];
-    if (content.fields['nav-education-experience'] === undefined) content.fields['nav-education-experience'] = defaults.content.fields['nav-education-experience'];
+    // New editor fields may not exist in older published documents yet.
+    // Fill only absent values; preserve custom text and intentional empty fields.
+    for (const field of defaults.schema.fields) {
+      if (content.fields[field.key] === undefined && typeof defaults.content.fields[field.key] === 'string') {
+        content.fields[field.key] = defaults.content.fields[field.key];
+      }
+    }
     for (const field of defaults.schema.fields) {
       const value = content.fields[field.key];
       if (typeof value !== 'string') throw new Error('Missing field: ' + field.label);
