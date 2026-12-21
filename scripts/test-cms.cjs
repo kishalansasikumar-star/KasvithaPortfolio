@@ -29,10 +29,10 @@ function create(html, options = {}) {
   const state = { member: options.member !== false, conflict: false, published: 0, uploads: [], uploadedBodies: [], removed: [], failPreview: false, authUser: {id:'admin-id',email:'admin@example.com'}, authRequests: [], authError: null, db: () => db };
   const client = {
     auth: {
-      getSession: async () => ({ data: { session: { user: { id: 'admin-id', email: 'admin@example.com' } } } }),
+      getSession: async () => ({ data: { session: options.noSession ? null : { user: { id: 'admin-id', email: 'admin@example.com' } } } }),
       signInWithPassword: async () => ({ data: { session: { user: { id: 'admin-id', email: 'admin@example.com' } } } }),
       getUser: async () => ({data:{user:clone(state.authUser)},error:null}),
-      signOut: async () => ({ error: null }), onAuthStateChange: () => ({}), updateUser: async (attributes, options) => {
+      signOut: async () => { state.authListener?.('SIGNED_OUT'); return { error: null }; }, onAuthStateChange: callback => { state.authListener=callback; return {}; }, updateUser: async (attributes, options) => {
         state.authRequests.push({attributes,options});
         if(state.authError) return {data:{user:null},error:{message:state.authError}};
         if(attributes.email) state.authUser.new_email=attributes.email;
@@ -263,6 +263,20 @@ function input(env, selector, value) {
   check('Email-change failures remain visible and allow retry',()=>{assert.match(admin.document.querySelector('#email-change-status').textContent,/Email delivery temporarily unavailable/);assert.equal(admin.document.querySelector('#change-email-form button[type="submit"]').disabled,false);});
   const denied = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'), { member: false }); denied.run('kasvithaadmin/admin.js'); await tick(); await tick();
   check('Unlisted account cannot open admin workspace', () => { assert.equal(denied.document.querySelector('#studio').hidden, true); assert.match(denied.document.querySelector('#login-error').textContent, /no admin access/); });
+  const failedLogin = create(fs.readFileSync('kasvithaadmin/index.html', 'utf8'), {noSession:true, member:false});
+  failedLogin.run('kasvithaadmin/admin.js'); await tick(); await tick();
+  failedLogin.document.querySelector('#login-form').dispatchEvent(new failedLogin.window.Event('submit', {cancelable:true})); await tick(); await tick();
+  check('Failed sign-in preserves the actual admin-access error after SIGNED_OUT', () => {
+    assert.match(failedLogin.document.querySelector('#login-error').textContent, /no admin access/);
+    assert.equal(failedLogin.document.querySelector('#studio').hidden, true);
+    assert.equal(failedLogin.document.querySelector('#login-button').disabled, false);
+  });
+  failedLogin.state.member=true;
+  failedLogin.document.querySelector('#login-form').dispatchEvent(new failedLogin.window.Event('submit', {cancelable:true})); await tick(); await tick();
+  check('Corrected access can sign in again after a failed attempt', () => {
+    assert.equal(failedLogin.document.querySelector('#studio').hidden, false);
+    assert.equal(failedLogin.document.querySelector('#login-error').textContent, '');
+  });
   const pageContent = clone(defaults.content);
   pageContent.collections.artworks = Array.from({length: 8}, (_, i) => ({ t: 'Painting '+i, c:'oil', cat:'Oil Painting', y:'2026', m:'Oil', s:'', src:'img/logo-lg.webp', h:400 }));
   const pageFiles = ['index.html', 'gallery/index.html', 'about/index.html', 'education-experience/index.html', 'awards-exhibitions/index.html', 'research/index.html', 'contact/index.html'];

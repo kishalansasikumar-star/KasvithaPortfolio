@@ -544,15 +544,16 @@
     } catch (error) { list.className = 'setup-message'; list.textContent = 'Could not load media: ' + error.message; }
   }
   async function loadStudio(session) {
-    user = session.user;
-    const membership = await client.from('portfolio_admins').select('user_id').eq('user_id', user.id).maybeSingle();
+    const signedInUser = session?.user;
+    if (!signedInUser) throw new Error('Sign-in did not return a valid session. Please try again.');
+    const membership = await client.from('portfolio_admins').select('user_id').eq('user_id', signedInUser.id).maybeSingle();
     if (membership.error) throw new Error('Admin access could not be checked. Run supabase/setup.sql first. ' + membership.error.message);
     if (!membership.data) throw new Error('This account has no admin access. Add its user ID to portfolio_admins using the setup guide.');
     const result = await client.from('portfolio_content').select('content,version').eq('id', 'main').maybeSingle();
     if (result.error) throw new Error('Content could not load. Check the SQL setup. ' + result.error.message);
     if (result.data) { content = clone(cms.validate(result.data.content, defaults)); version = result.data.version; }
     else { content = clone(defaults.content); version = null; }
-    dirty = false;
+    user = signedInUser; dirty = false;
     $('#account').textContent = user.email; $('#login-view').hidden = true; $('#studio').hidden = false; $('#password').value = ''; navigate('overview'); status();
   }
   $('#login-form').addEventListener('submit', async e => {
@@ -561,7 +562,15 @@
       if (!client || !defaults) throw new Error('Studio is still loading. Check your connection and try again.');
       const { data, error } = await client.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value }); if (error) throw error;
       await loadStudio(data.session);
-    } catch (error) { $('#login-error').textContent = error.message; if (client) await client.auth.signOut(); }
+    } catch (error) {
+      // Failed studio loading is not a session-expiry error. Clear local state
+      // before sign-out so SIGNED_OUT cannot replace the original diagnosis.
+      user = null; content = null; dirty = false;
+      $('#studio').hidden = true; $('#login-view').hidden = false;
+      $('#editor').replaceChildren();
+      try { if (client) await client.auth.signOut(); } catch (_) { /* Keep the original sign-in error. */ }
+      $('#login-error').textContent = error.message || 'Could not sign in. Please try again.';
+    }
     finally { $('#login-button').disabled = false; }
   });
   $('#publish').addEventListener('click', publish);
@@ -570,7 +579,7 @@
     if (dirty && !(await confirmAction('Discard unpublished changes?', 'Your unpublished text and artwork edits will be lost. Uploaded files remain in storage.', 'Discard and sign out'))) return;
     const { error } = await client.auth.signOut();
     if (error) { notify('Sign out failed: ' + error.message, true); return; }
-    dirty = false; content = null; user = null; $('#studio').hidden = true; $('#login-view').hidden = false; $('#editor').replaceChildren();
+    dirty = false; content = null; user = null; $('#studio').hidden = true; $('#login-view').hidden = false; $('#editor').replaceChildren(); $('#login-error').textContent = '';
   });
   $('#menu-toggle').addEventListener('click', () => { const open = $('.sidebar').classList.toggle('open'); $('#menu-toggle').setAttribute('aria-expanded', String(open)); });
   window.addEventListener('beforeunload', event => { if (dirty || uploadCount || publishing) { event.preventDefault(); event.returnValue = ''; } });
